@@ -1,0 +1,1371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Subbyte | Muhammad Subhan — Frontend Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Barlow:wght@300;400;500;600;700&family=Barlow+Condensed:wght@600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<style>
+:root{
+  --red:#C8102E;--red2:#a00d24;--black:#0a0a0a;--black2:#111;--black3:#1a1a1a;
+  --white:#fff;--off:#f7f5f0;--off2:#ede9e0;--gold:#b8953f;
+  --text:#1a1a1a;--muted:#666;--light:#999;--border:#e0ddd6;
+  --fd:'Playfair Display',serif;--fc:'Barlow Condensed',sans-serif;
+  --fb:'Barlow',sans-serif;--fm:'JetBrains Mono',monospace;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--fb);background:var(--white);color:var(--text);overflow-x:hidden;line-height:1.6}
+::selection{background:var(--red);color:#fff}
+a{text-decoration:none;color:inherit}
+ul{list-style:none}
+img{max-width:100%;display:block;object-fit:cover}
+
+/* SCROLL BAR */
+#sp{position:fixed;top:0;left:0;height:2px;width:0%;background:var(--red);z-index:9999}
+
+/* LOADER */
+#loader{position:fixed;inset:0;background:var(--black);z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2rem;transition:opacity 0.8s,visibility 0.8s}
+#loader.out{opacity:0;visibility:hidden;pointer-events:none}
+.ld-logo{font-family:var(--fc);font-size:3rem;font-weight:900;letter-spacing:0.2em;color:#fff;text-transform:uppercase}
+.ld-logo span{color:var(--red)}
+.ld-bar{width:160px;height:1px;background:rgba(255,255,255,0.15);overflow:hidden}
+.ld-fill{height:100%;background:var(--red);animation:ldFill 2s ease forwards}
+@keyframes ldFill{from{width:0}to{width:100%}}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;background:var(--white);border-bottom:1px solid var(--border);transition:box-shadow 0.3s}
+nav.scrolled{box-shadow:0 2px 20px rgba(0,0,0,0.08)}
+.nav-inner{max-width:1400px;margin:0 auto;padding:0 2rem;display:flex;align-items:center;justify-content:space-between;height:68px}
+.nav-logo{font-family:var(--fc);font-size:1.6rem;font-weight:900;letter-spacing:0.15em;text-transform:uppercase}
+.nav-logo span{color:var(--red)}
+.nav-links{display:flex;gap:2rem}
+.nav-links a{font-family:var(--fc);font-size:0.82rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);transition:color 0.25s;position:relative}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:1px;background:var(--red);transition:width 0.3s}
+.nav-links a:hover,.nav-links a.active{color:var(--red)}
+.nav-links a:hover::after,.nav-links a.active::after{width:100%}
+.nav-right{display:flex;align-items:center;gap:0.8rem}
+.nav-auth-btn{font-family:var(--fc);font-size:0.75rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;padding:0.5rem 1.2rem;cursor:pointer;transition:all 0.25s;border:1px solid var(--border);background:transparent;color:var(--text);display:flex;align-items:center;gap:0.4rem}
+.nav-auth-btn:hover{border-color:var(--red);color:var(--red)}
+.nav-cta{font-family:var(--fc);font-size:0.78rem;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;padding:0.6rem 1.4rem;background:var(--red);color:#fff;border:1px solid var(--red);cursor:pointer;transition:background 0.25s}
+.nav-cta:hover{background:var(--red2)}
+#userAvatar{width:36px;height:36px;border-radius:50%;border:2px solid var(--red);cursor:pointer;display:none;object-fit:cover;background:var(--red);color:#fff;align-items:center;justify-content:center;font-family:var(--fc);font-size:0.85rem;font-weight:700}
+#userAvatar.show{display:flex}
+.ham{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px}
+.ham span{width:22px;height:1.5px;background:var(--black);transition:all 0.35s}
+.ham.open span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
+.ham.open span:nth-child(2){opacity:0}
+.ham.open span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
+@media(max-width:900px){
+  .nav-links{display:none;flex-direction:column;position:fixed;top:68px;left:0;right:0;background:var(--white);padding:2rem;border-bottom:1px solid var(--border);gap:1.5rem;z-index:999}
+  .nav-links.open{display:flex}
+  .ham{display:flex}
+}
+
+/* MARQUEE */
+.marquee-strip{background:var(--red);color:#fff;padding:0.6rem 0;overflow:hidden;margin-top:68px}
+.marquee-inner{display:flex;gap:3rem;animation:marquee 25s linear infinite;white-space:nowrap}
+.marquee-item{font-family:var(--fc);font-size:0.82rem;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;display:flex;align-items:center;gap:0.8rem;flex-shrink:0}
+.marquee-item i{font-size:0.55rem;opacity:0.6}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* WRAP */
+.wrap{max-width:1400px;margin:0 auto;padding:0 2rem}
+.wrap-narrow{max-width:1100px;margin:0 auto;padding:0 2rem}
+.section-pad{padding:100px 0}
+
+/* HERO */
+#hero{min-height:100vh;background:var(--black);color:#fff;display:grid;grid-template-columns:1fr 1fr;position:relative;overflow:hidden}
+.hero-left{display:flex;flex-direction:column;justify-content:flex-end;padding:120px 3rem 80px 4rem;position:relative;z-index:2}
+.hero-eyebrow{font-family:var(--fm);font-size:0.72rem;color:var(--red);letter-spacing:0.25em;text-transform:uppercase;margin-bottom:1.5rem;display:flex;align-items:center;gap:0.8rem}
+.hero-eyebrow::before{content:'';width:30px;height:1px;background:var(--red)}
+.hero-dot{width:7px;height:7px;background:#22c55e;border-radius:50%;animation:blink 2s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0.3}}
+.hero-h1{font-family:var(--fc);font-size:clamp(3.5rem,6.5vw,7rem);font-weight:900;line-height:0.95;letter-spacing:-0.01em;text-transform:uppercase;margin-bottom:1.5rem}
+.hero-h1 em{display:block;font-style:italic;font-family:var(--fd);font-size:0.58em;font-weight:700;color:rgba(255,255,255,0.55);line-height:1.2;text-transform:none}
+.typed-wrap{font-family:var(--fc);font-size:clamp(1.2rem,2.5vw,1.8rem);font-weight:700;text-transform:uppercase;letter-spacing:0.05em;height:2.2rem;display:flex;align-items:center;margin-bottom:1.2rem}
+#typedText{color:var(--red)}
+.tcur{display:inline-block;width:2px;height:1em;background:#fff;animation:blink 0.8s infinite;vertical-align:middle;margin-left:3px}
+.hero-sub{font-size:0.95rem;color:rgba(255,255,255,0.45);max-width:440px;line-height:1.9;margin-bottom:2.5rem;font-weight:300}
+.hero-btns{display:flex;flex-wrap:wrap;gap:1rem;margin-bottom:3rem}
+.btn-r{font-family:var(--fc);font-size:0.78rem;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;padding:0.95rem 2.2rem;background:var(--red);color:#fff;border:1px solid var(--red);cursor:pointer;transition:all 0.25s;display:inline-flex;align-items:center;gap:0.5rem}
+.btn-r:hover{background:var(--red2);border-color:var(--red2);transform:translateY(-2px)}
+.btn-w{font-family:var(--fc);font-size:0.78rem;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;padding:0.95rem 2.2rem;background:transparent;color:#fff;border:1px solid rgba(255,255,255,0.3);cursor:pointer;transition:all 0.25s;display:inline-flex;align-items:center;gap:0.5rem}
+.btn-w:hover{border-color:#fff}
+.hero-stats{display:flex;gap:2.5rem}
+.hstat-n{font-family:var(--fc);font-size:2.5rem;font-weight:900;color:#fff;line-height:1}
+.hstat-l{font-size:0.72rem;color:rgba(255,255,255,0.4);text-transform:uppercase;letter-spacing:0.1em;margin-top:3px}
+.hero-right{position:relative;overflow:hidden}
+.hero-img-box{width:100%;height:100%;background:#111;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.hero-img-box img{width:100%;height:100%;object-fit:cover;opacity:0.6;filter:grayscale(20%)}
+.hero-img-overlay{position:absolute;inset:0;background:linear-gradient(to right,var(--black) 0%,transparent 40%)}
+.hero-badge-r{position:absolute;bottom:2.5rem;left:2.5rem;background:var(--red);color:#fff;padding:1rem 1.4rem;z-index:3}
+.hero-badge-r .bn{font-family:var(--fc);font-size:2rem;font-weight:900;line-height:1}
+.hero-badge-r .bl{font-size:0.68rem;opacity:0.85;text-transform:uppercase;letter-spacing:0.1em}
+.hero-scroll{position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:0.5rem;color:rgba(255,255,255,0.25);font-family:var(--fm);font-size:0.6rem;letter-spacing:0.15em;text-transform:uppercase;z-index:10}
+.scroll-line{width:1px;height:45px;background:linear-gradient(to bottom,rgba(255,255,255,0.25),transparent)}
+@media(max-width:900px){#hero{grid-template-columns:1fr}.hero-left{padding:120px 2rem 60px}.hero-right{min-height:50vh}}
+
+/* ABOUT */
+#about{background:var(--off)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+.about-img-side{position:relative}
+.about-img-main{aspect-ratio:3/4;overflow:hidden;position:relative;border:1px solid var(--border)}
+.about-img-main img{width:100%;height:100%;object-fit:cover;transition:transform 0.6s}
+.about-img-main:hover img{transform:scale(1.04)}
+.about-img-main .img-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(10,10,10,0.5),transparent 50%)}
+.about-tag-box{position:absolute;bottom:-1.5rem;right:-1.5rem;background:var(--red);color:#fff;padding:1.5rem 2rem}
+.about-tag-box .num{font-family:var(--fc);font-size:3rem;font-weight:900;line-height:1}
+.about-tag-box .lbl{font-size:0.7rem;text-transform:uppercase;letter-spacing:0.1em;opacity:0.85;margin-top:3px}
+.sec-label{font-family:var(--fm);font-size:0.7rem;color:var(--red);letter-spacing:0.25em;text-transform:uppercase;margin-bottom:1.2rem;display:flex;align-items:center;gap:0.7rem}
+.sec-label::before{content:'';width:20px;height:1px;background:var(--red)}
+.sec-h2{font-family:var(--fc);font-size:clamp(2rem,3.5vw,3.2rem);font-weight:900;text-transform:uppercase;line-height:1.05;margin-bottom:1.5rem}
+.sec-h2 em{font-style:italic;font-family:var(--fd);font-size:0.72em;font-weight:700;text-transform:none;display:block;color:var(--muted)}
+.about-story{color:var(--muted);line-height:1.9;margin-bottom:1.5rem;font-size:0.93rem}
+.about-story p{margin-bottom:0.8rem}
+.about-story strong{color:var(--text);font-weight:600}
+.pill-row{display:flex;flex-wrap:wrap;gap:0.5rem;margin-bottom:2rem}
+.pill{font-family:var(--fm);font-size:0.7rem;padding:0.3rem 0.8rem;border:1px solid var(--border);color:var(--muted)}
+.about-stats{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--border);margin-bottom:2rem}
+.astat{padding:1rem;border-right:1px solid var(--border);text-align:center}
+.astat:last-child{border-right:none}
+.astat-num{font-family:var(--fc);font-size:1.8rem;font-weight:900;color:var(--red);line-height:1}
+.astat-lbl{font-size:0.68rem;color:var(--light);text-transform:uppercase;letter-spacing:0.08em;margin-top:2px}
+.flex-gap{display:flex;gap:1rem;flex-wrap:wrap}
+.btn-red{font-family:var(--fc);font-size:0.78rem;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;padding:0.85rem 2rem;background:var(--red);color:#fff;border:1px solid var(--red);cursor:pointer;display:inline-flex;align-items:center;gap:0.5rem;transition:all 0.25s}
+.btn-red:hover{background:var(--red2);transform:translateY(-2px)}
+.btn-out{font-family:var(--fc);font-size:0.78rem;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;padding:0.85rem 2rem;background:transparent;color:var(--text);border:1px solid var(--text);cursor:pointer;display:inline-flex;align-items:center;gap:0.5rem;transition:all 0.25s}
+.btn-out:hover{background:var(--text);color:#fff}
+@media(max-width:900px){.about-grid{grid-template-columns:1fr;gap:3rem}.about-stats{grid-template-columns:repeat(2,1fr)}.astat:nth-child(2){border-right:none}.astat:nth-child(3){border-right:1px solid var(--border);border-top:1px solid var(--border)}.astat:last-child{border-top:1px solid var(--border)}}
+
+/* WORK IMAGES GALLERY */
+#gallery{background:var(--black);padding:80px 0}
+.gallery-label{text-align:center;margin-bottom:3rem}
+.gallery-label .sec-label{justify-content:center;color:rgba(255,255,255,0.4)}
+.gallery-label .sec-label::before{background:rgba(255,255,255,0.2);color:rgba(255,255,255,0.4)}
+.gallery-label h2{font-family:var(--fc);font-size:clamp(2rem,3vw,2.8rem);font-weight:900;text-transform:uppercase;color:#fff}
+.gallery-label h2 em{font-style:italic;font-family:var(--fd);color:rgba(255,255,255,0.4);font-size:0.7em;display:block}
+.gallery-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:auto auto;gap:0}
+.gal-item{overflow:hidden;position:relative;cursor:pointer}
+.gal-item:nth-child(1){grid-column:span 2;grid-row:span 2}
+.gal-item img{width:100%;height:100%;object-fit:cover;transition:transform 0.6s;filter:grayscale(10%)}
+.gal-item:hover img{transform:scale(1.05);filter:grayscale(0%)}
+.gal-item .gal-overlay{position:absolute;inset:0;background:rgba(200,16,46,0);display:flex;align-items:flex-end;padding:1.5rem;transition:background 0.4s}
+.gal-item:hover .gal-overlay{background:rgba(200,16,46,0.6)}
+.gal-label{font-family:var(--fc);font-size:0.85rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#fff;opacity:0;transform:translateY(10px);transition:all 0.4s}
+.gal-item:hover .gal-label{opacity:1;transform:translateY(0)}
+@media(max-width:900px){.gallery-grid{grid-template-columns:repeat(2,1fr)}.gal-item:nth-child(1){grid-column:span 2;grid-row:span 1}}
+@media(max-width:600px){.gallery-grid{grid-template-columns:1fr}.gal-item:nth-child(1){grid-column:span 1}}
+
+/* SERVICES */
+#services{background:var(--white)}
+.services-top{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:4rem;gap:2rem;flex-wrap:wrap}
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--border)}
+.svc-card{padding:2.2rem 1.8rem;border-right:1px solid var(--border);border-bottom:1px solid var(--border);position:relative;overflow:hidden;transition:background 0.3s;cursor:default}
+.svc-card:nth-child(3n){border-right:none}
+.svc-card:nth-last-child(-n+3){border-bottom:none}
+.svc-card::before{content:'';position:absolute;top:0;left:0;right:0;height:0;background:var(--red);transition:height 0.35s}
+.svc-card:hover::before{height:3px}
+.svc-card:hover{background:var(--off)}
+.svc-num{font-family:var(--fc);font-size:3.5rem;font-weight:900;color:rgba(0,0,0,0.05);line-height:1;margin-bottom:0.3rem}
+.svc-icon{width:46px;height:46px;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;font-size:1rem;margin-bottom:1rem}
+.svc-title{font-family:var(--fc);font-size:1.1rem;font-weight:800;text-transform:uppercase;letter-spacing:0.04em;margin-bottom:0.6rem}
+.svc-desc{font-size:0.85rem;color:var(--muted);line-height:1.7;margin-bottom:1.2rem}
+.svc-list li{font-size:0.8rem;color:var(--muted);padding:0.2rem 0;display:flex;align-items:center;gap:0.4rem}
+.svc-list li::before{content:'';width:3px;height:3px;background:var(--red);border-radius:50%;flex-shrink:0}
+.svc-link{display:inline-flex;align-items:center;gap:0.4rem;font-family:var(--fc);font-size:0.75rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--red);margin-top:1.2rem;transition:gap 0.25s}
+.svc-link:hover{gap:0.8rem}
+@media(max-width:900px){.services-grid{grid-template-columns:repeat(2,1fr)}.svc-card:nth-child(3n){border-right:1px solid var(--border)}.svc-card:nth-child(2n){border-right:none}}
+@media(max-width:600px){.services-grid{grid-template-columns:1fr}.svc-card{border-right:none}}
+
+/* PRICING */
+#pricing{background:var(--black);color:#fff}
+.pricing-top{text-align:center;margin-bottom:4rem}
+.pricing-top .sec-label{justify-content:center;color:rgba(255,255,255,0.4)}
+.pricing-top .sec-label::before{background:rgba(255,255,255,0.2)}
+.pricing-top h2{font-family:var(--fc);font-size:clamp(2rem,3.5vw,3rem);font-weight:900;text-transform:uppercase;color:#fff}
+.pricing-top h2 em{font-style:italic;font-family:var(--fd);color:rgba(255,255,255,0.35);font-size:0.7em;display:block}
+.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(255,255,255,0.08)}
+.price-card{background:var(--black);padding:2.5rem 2rem;position:relative;transition:background 0.3s}
+.price-card:hover{background:#111}
+.price-card.featured{background:#111;border-top:3px solid var(--red)}
+.price-badge{display:inline-block;font-family:var(--fc);font-size:0.68rem;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;background:var(--red);color:#fff;padding:0.25rem 0.8rem;margin-bottom:1rem}
+.price-plan{font-family:var(--fc);font-size:1.4rem;font-weight:900;text-transform:uppercase;letter-spacing:0.08em;color:#fff;margin-bottom:0.3rem}
+.price-desc{font-size:0.82rem;color:rgba(255,255,255,0.4);margin-bottom:1.5rem;line-height:1.6}
+.price-amount{display:flex;align-items:baseline;gap:0.3rem;margin-bottom:0.3rem}
+.price-cur{font-family:var(--fc);font-size:1.2rem;font-weight:700;color:var(--red)}
+.price-num{font-family:var(--fc);font-size:3.5rem;font-weight:900;color:#fff;line-height:1}
+.price-from{font-size:0.72rem;color:rgba(255,255,255,0.35);margin-bottom:1.5rem;font-family:var(--fm)}
+.price-items{margin-bottom:2rem}
+.price-item{display:flex;align-items:center;gap:0.6rem;font-size:0.82rem;color:rgba(255,255,255,0.55);padding:0.4rem 0;border-bottom:1px solid rgba(255,255,255,0.05)}
+.price-item:last-child{border-bottom:none}
+.price-item i{color:var(--red);font-size:0.7rem;flex-shrink:0}
+.price-item.no i{color:rgba(255,255,255,0.2)}
+.price-item.no span{color:rgba(255,255,255,0.2);text-decoration:line-through}
+.price-btn{font-family:var(--fc);font-size:0.78rem;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;padding:0.85rem 1.5rem;width:100%;cursor:pointer;transition:all 0.25s;display:flex;align-items:center;justify-content:center;gap:0.5rem}
+.price-btn.primary{background:var(--red);color:#fff;border:1px solid var(--red)}
+.price-btn.primary:hover{background:var(--red2)}
+.price-btn.sec{background:transparent;color:#fff;border:1px solid rgba(255,255,255,0.2)}
+.price-btn.sec:hover{border-color:#fff}
+@media(max-width:900px){.pricing-grid{grid-template-columns:1fr;gap:0}.price-card.featured{border-top:none;border-left:3px solid var(--red)}}
+
+/* SKILLS */
+#skills{background:var(--off)}
+.skills-layout{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start}
+.skill-item{margin-bottom:1.6rem}
+.skill-hd{display:flex;justify-content:space-between;margin-bottom:0.5rem}
+.skill-name{font-family:var(--fc);font-size:0.82rem;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;display:flex;align-items:center;gap:0.5rem}
+.skill-name i{color:var(--red)}
+.skill-pct{font-family:var(--fm);font-size:0.75rem;color:var(--red)}
+.skill-track{height:1px;background:var(--border);position:relative}
+.skill-fill{height:1px;background:var(--red);width:0%;transition:width 1.4s cubic-bezier(0.4,0,0.2,1);position:relative}
+.skill-fill::after{content:'';position:absolute;right:-4px;top:-3px;width:7px;height:7px;background:var(--red);border-radius:50%}
+.tools-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border)}
+.tool-box{background:var(--white);padding:1.2rem}
+.tool-box-title{font-family:var(--fc);font-size:0.7rem;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;color:var(--light);margin-bottom:0.8rem}
+.tool-chips{display:flex;flex-wrap:wrap;gap:0.4rem}
+.tchip{font-family:var(--fm);font-size:0.68rem;padding:0.25rem 0.65rem;border:1px solid var(--border);color:var(--muted);transition:all 0.2s;cursor:default}
+.tchip:hover{border-color:var(--red);color:var(--red)}
+@media(max-width:900px){.skills-layout{grid-template-columns:1fr;gap:3rem}}
+
+/* PORTFOLIO */
+#portfolio{background:var(--white)}
+.port-top{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:2.5rem;flex-wrap:wrap;gap:1.5rem}
+.port-filters{display:flex;border:1px solid var(--border);margin-bottom:3rem;flex-wrap:wrap}
+.flt-btn{font-family:var(--fc);font-size:0.72rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;padding:0.55rem 1.2rem;background:transparent;color:var(--muted);border:none;border-right:1px solid var(--border);cursor:pointer;transition:all 0.25s}
+.flt-btn:last-child{border-right:none}
+.flt-btn.active,.flt-btn:hover{background:var(--red);color:#fff}
+.port-grid{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--border)}
+.proj-card{border-right:1px solid var(--border);border-bottom:1px solid var(--border);overflow:hidden;cursor:pointer;background:var(--white);transition:background 0.3s}
+.proj-card:nth-child(3n){border-right:none}
+.proj-thumb{aspect-ratio:16/10;overflow:hidden;position:relative}
+.proj-thumb img{width:100%;height:100%;object-fit:cover;transition:transform 0.6s;filter:grayscale(15%)}
+.proj-card:hover .proj-thumb img{transform:scale(1.06);filter:grayscale(0%)}
+.proj-overlay{position:absolute;inset:0;background:rgba(200,16,46,0.85);display:flex;align-items:center;justify-content:center;gap:0.8rem;opacity:0;transition:opacity 0.3s}
+.proj-card:hover .proj-overlay{opacity:1}
+.ov-btn{font-family:var(--fc);font-size:0.7rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;padding:0.55rem 1.1rem;background:#fff;color:var(--red);border:none;cursor:pointer;display:flex;align-items:center;gap:0.35rem;transition:background 0.2s}
+.ov-btn:hover{background:var(--off)}
+.proj-info{padding:1.3rem}
+.proj-cats{display:flex;gap:0.35rem;margin-bottom:0.6rem;flex-wrap:wrap}
+.proj-cat{font-family:var(--fm);font-size:0.62rem;padding:0.15rem 0.5rem;border:1px solid var(--border);color:var(--light)}
+.proj-title{font-family:var(--fc);font-size:0.95rem;font-weight:800;text-transform:uppercase;letter-spacing:0.03em;margin-bottom:0.3rem}
+.proj-desc{font-size:0.8rem;color:var(--muted)}
+@media(max-width:900px){.port-grid{grid-template-columns:repeat(2,1fr)}.proj-card:nth-child(3n){border-right:1px solid var(--border)}.proj-card:nth-child(2n){border-right:none}}
+@media(max-width:600px){.port-grid{grid-template-columns:1fr}.proj-card{border-right:none}}
+
+/* TESTIMONIALS */
+#testimonials{background:var(--off)}
+.testi-top{text-align:center;margin-bottom:3.5rem}
+.testi-top .sec-label{justify-content:center}
+.testi-top .sec-label::before{display:none}
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--border)}
+.testi-card{padding:2.2rem 2rem;border-right:1px solid var(--border)}
+.testi-card:last-child{border-right:none}
+.testi-stars{color:var(--red);font-size:0.8rem;margin-bottom:0.8rem;letter-spacing:0.1em}
+.testi-q{font-family:var(--fd);font-size:4.5rem;color:var(--red);opacity:0.12;line-height:0.7;margin-bottom:0.3rem}
+.testi-text{font-size:0.87rem;color:var(--muted);line-height:1.8;font-style:italic;margin-bottom:1.2rem}
+.testi-author{display:flex;align-items:center;gap:0.8rem}
+.testi-av{width:42px;height:42px;border-radius:50%;overflow:hidden;border:2px solid var(--red);flex-shrink:0}
+.testi-av img{width:100%;height:100%;object-fit:cover}
+.testi-name{font-family:var(--fc);font-size:0.88rem;font-weight:700;text-transform:uppercase;letter-spacing:0.04em}
+.testi-role{font-size:0.7rem;color:var(--light)}
+@media(max-width:900px){.testi-grid{grid-template-columns:1fr}.testi-card{border-right:none;border-bottom:1px solid var(--border)}.testi-card:last-child{border-bottom:none}}
+
+/* WHY */
+#why{background:var(--black);color:#fff;position:relative;overflow:hidden}
+.why-bg-txt{position:absolute;font-family:var(--fc);font-size:18rem;font-weight:900;color:rgba(255,255,255,0.02);top:50%;left:50%;transform:translate(-50%,-50%);white-space:nowrap;pointer-events:none}
+.why-top{text-align:center;margin-bottom:4rem;position:relative}
+.why-top .sec-label{justify-content:center;color:rgba(255,255,255,0.4)}
+.why-top .sec-label::before{background:rgba(255,255,255,0.2)}
+.why-top h2{font-family:var(--fc);font-size:clamp(2rem,3.5vw,3rem);font-weight:900;text-transform:uppercase;color:#fff}
+.why-top h2 em{font-style:italic;font-family:var(--fd);color:rgba(255,255,255,0.3);font-size:0.7em;display:block}
+.why-grid{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid rgba(255,255,255,0.07)}
+.why-card{padding:2rem 1.5rem;border-right:1px solid rgba(255,255,255,0.06);text-align:center;transition:background 0.3s}
+.why-card:nth-child(4n){border-right:none}
+.why-card:nth-child(n+5){border-top:1px solid rgba(255,255,255,0.06)}
+.why-card:hover{background:rgba(200,16,46,0.07)}
+.why-icon{width:50px;height:50px;border:1px solid rgba(200,16,46,0.3);display:flex;align-items:center;justify-content:center;font-size:1.1rem;color:var(--red);margin:0 auto 1rem}
+.why-title{font-family:var(--fc);font-size:0.9rem;font-weight:800;text-transform:uppercase;letter-spacing:0.04em;margin-bottom:0.4rem;color:#fff}
+.why-desc{font-size:0.8rem;color:rgba(255,255,255,0.38);line-height:1.6}
+@media(max-width:900px){.why-grid{grid-template-columns:repeat(2,1fr)}.why-card:nth-child(4n){border-right:1px solid rgba(255,255,255,0.06)}.why-card:nth-child(2n){border-right:none}.why-card:nth-child(n+3){border-top:1px solid rgba(255,255,255,0.06)}}
+
+/* STATS */
+#stats{background:var(--red);color:#fff}
+.stats-inner{display:grid;grid-template-columns:repeat(4,1fr);padding:4rem 0}
+.stat-box{text-align:center;border-right:1px solid rgba(255,255,255,0.2);padding:1rem}
+.stat-box:last-child{border-right:none}
+.stat-n{font-family:var(--fc);font-size:3.8rem;font-weight:900;line-height:1;margin-bottom:0.3rem}
+.stat-l{font-size:0.75rem;text-transform:uppercase;letter-spacing:0.15em;opacity:0.7}
+@media(max-width:768px){.stats-inner{grid-template-columns:repeat(2,1fr)}.stat-box:nth-child(2){border-right:none}.stat-box:nth-child(n+3){border-top:1px solid rgba(255,255,255,0.2)}}
+
+/* CONTACT */
+#contact{background:var(--off)}
+.contact-grid{display:grid;grid-template-columns:1fr 1.5fr;gap:5rem;align-items:start}
+.c-items{border:1px solid var(--border);margin-top:1.5rem}
+.c-item{display:flex;align-items:center;gap:1rem;padding:1rem 1.2rem;border-bottom:1px solid var(--border);transition:background 0.25s}
+.c-item:last-child{border-bottom:none}
+.c-item:hover{background:var(--white)}
+.c-icon{width:38px;height:38px;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;font-size:0.9rem;flex-shrink:0}
+.c-lbl{font-size:0.68rem;color:var(--light);text-transform:uppercase;letter-spacing:0.1em}
+.c-val{font-family:var(--fc);font-size:0.88rem;font-weight:700}
+.c-socials{display:flex;border:1px solid var(--border);margin-top:1.5rem}
+.csoc{width:44px;height:44px;border-right:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:0.9rem;color:var(--muted);transition:all 0.25s;cursor:pointer}
+.csoc:last-child{border-right:none}
+.csoc:hover{background:var(--red);color:#fff}
+.contact-form-box{background:var(--white);border:1px solid var(--border);padding:2.5rem}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.fg{margin-bottom:1rem}
+.fg label{display:block;font-family:var(--fc);font-size:0.68rem;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted);margin-bottom:0.45rem}
+.fg input,.fg select,.fg textarea{width:100%;padding:0.75rem 1rem;background:var(--off);border:1px solid var(--border);color:var(--text);font-family:var(--fb);font-size:0.88rem;transition:border-color 0.25s;outline:none;resize:none}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--red)}
+.fg textarea{min-height:100px}
+.btn-full{width:100%;padding:0.95rem;background:var(--red);color:#fff;border:none;font-family:var(--fc);font-size:0.82rem;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:0.5rem;transition:background 0.25s}
+.btn-full:hover{background:var(--red2)}
+.form-note{text-align:center;margin-top:0.8rem;font-size:0.72rem;color:var(--light)}
+@media(max-width:900px){.contact-grid{grid-template-columns:1fr;gap:3rem}.form-row{grid-template-columns:1fr}}
+
+/* FOOTER */
+footer{background:var(--black);color:rgba(255,255,255,0.55)}
+.footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;padding:5rem 0 3rem;border-bottom:1px solid rgba(255,255,255,0.07)}
+.fl-logo{font-family:var(--fc);font-size:1.7rem;font-weight:900;letter-spacing:0.12em;text-transform:uppercase;color:#fff;margin-bottom:1rem}
+.fl-logo span{color:var(--red)}
+.footer-brand p{font-size:0.83rem;line-height:1.8;max-width:280px}
+.fl-socs{display:flex;border:1px solid rgba(255,255,255,0.1);margin-top:1.5rem}
+.flsoc{width:40px;height:40px;border-right:1px solid rgba(255,255,255,0.1);display:flex;align-items:center;justify-content:center;font-size:0.85rem;cursor:pointer;transition:all 0.25s;color:rgba(255,255,255,0.5)}
+.flsoc:last-child{border-right:none}
+.flsoc:hover{background:var(--red);color:#fff}
+.footer-col h4{font-family:var(--fc);font-size:0.78rem;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:#fff;margin-bottom:1.2rem}
+.footer-col ul{display:flex;flex-direction:column;gap:0.6rem}
+.footer-col ul a{font-size:0.82rem;transition:color 0.25s}
+.footer-col ul a:hover{color:#fff}
+.footer-bottom{display:flex;justify-content:space-between;align-items:center;padding:1.5rem 0;flex-wrap:wrap;gap:1rem;font-size:0.76rem}
+.footer-bottom span{color:var(--red)}
+@media(max-width:900px){.footer-top{grid-template-columns:1fr 1fr;gap:2rem}}
+@media(max-width:600px){.footer-top{grid-template-columns:1fr}}
+
+/* ========== MODALS ========== */
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,0.7);z-index:10000;display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:all 0.3s;backdrop-filter:blur(4px)}
+.modal-bg.open{opacity:1;visibility:visible}
+.modal-box{background:var(--white);width:90%;max-width:440px;padding:2.5rem;position:relative;transform:translateY(20px);transition:transform 0.3s;max-height:90vh;overflow-y:auto}
+.modal-bg.open .modal-box{transform:translateY(0)}
+.modal-close{position:absolute;top:1rem;right:1rem;background:none;border:none;font-size:1.3rem;cursor:pointer;color:var(--muted);transition:color 0.2s}
+.modal-close:hover{color:var(--red)}
+.modal-logo{font-family:var(--fc);font-size:1.4rem;font-weight:900;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.3rem}
+.modal-logo span{color:var(--red)}
+.modal-sub{font-size:0.82rem;color:var(--muted);margin-bottom:2rem}
+.modal-tabs{display:flex;border-bottom:1px solid var(--border);margin-bottom:1.5rem}
+.modal-tab{flex:1;font-family:var(--fc);font-size:0.72rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;padding:0.7rem;border:none;background:transparent;cursor:pointer;color:var(--muted);border-bottom:2px solid transparent;transition:all 0.25s;margin-bottom:-1px}
+.modal-tab.active{color:var(--red);border-bottom-color:var(--red)}
+.modal-panel{display:none}
+.modal-panel.active{display:block}
+.mfg{margin-bottom:0.9rem}
+.mfg label{display:block;font-family:var(--fc);font-size:0.65rem;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted);margin-bottom:0.4rem}
+.mfg input{width:100%;padding:0.7rem 0.9rem;background:var(--off);border:1px solid var(--border);color:var(--text);font-family:var(--fb);font-size:0.88rem;outline:none;transition:border-color 0.25s}
+.mfg input:focus{border-color:var(--red)}
+.modal-btn{width:100%;padding:0.85rem;background:var(--red);color:#fff;border:none;font-family:var(--fc);font-size:0.78rem;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;cursor:pointer;transition:background 0.25s;margin-bottom:0.8rem;display:flex;align-items:center;justify-content:center;gap:0.5rem}
+.modal-btn:hover{background:var(--red2)}
+.modal-btn.google{background:var(--white);color:var(--text);border:1px solid var(--border)}
+.modal-btn.google:hover{border-color:var(--text)}
+.modal-divider{text-align:center;font-size:0.75rem;color:var(--light);margin:1rem 0;position:relative}
+.modal-divider::before{content:'';position:absolute;top:50%;left:0;right:0;height:1px;background:var(--border)}
+.modal-divider span{background:var(--white);padding:0 0.8rem;position:relative}
+.modal-link{font-size:0.78rem;color:var(--red);cursor:pointer;text-align:center;display:block;margin-top:0.8rem}
+.modal-link:hover{text-decoration:underline}
+.modal-error{font-size:0.78rem;color:var(--red);margin-bottom:0.8rem;padding:0.5rem 0.8rem;background:rgba(200,16,46,0.06);border-left:2px solid var(--red);display:none}
+.modal-error.show{display:block}
+.modal-success{font-size:0.78rem;color:#16a34a;margin-bottom:0.8rem;padding:0.5rem 0.8rem;background:rgba(22,163,74,0.06);border-left:2px solid #16a34a;display:none}
+.modal-success.show{display:block}
+
+/* USER DROPDOWN */
+.user-menu{position:relative}
+.user-dropdown{position:absolute;top:calc(100% + 12px);right:0;background:var(--white);border:1px solid var(--border);min-width:200px;box-shadow:0 8px 24px rgba(0,0,0,0.12);z-index:2000;display:none}
+.user-menu.open .user-dropdown{display:block}
+.ud-header{padding:1rem;border-bottom:1px solid var(--border);background:var(--off)}
+.ud-name{font-family:var(--fc);font-size:0.85rem;font-weight:700;text-transform:uppercase}
+.ud-email{font-size:0.72rem;color:var(--muted)}
+.ud-item{display:flex;align-items:center;gap:0.6rem;padding:0.7rem 1rem;font-size:0.82rem;cursor:pointer;transition:background 0.2s;color:var(--text);border:none;background:none;width:100%;text-align:left;font-family:var(--fb)}
+.ud-item:hover{background:var(--off)}
+.ud-item i{color:var(--red);width:14px}
+.ud-item.danger{color:var(--red)}
+.ud-item.danger i{color:var(--red)}
+
+/* LIVE CHAT */
+.chat-fab{position:fixed;bottom:2rem;left:2rem;width:54px;height:54px;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.3rem;cursor:pointer;z-index:900;transition:all 0.3s;box-shadow:0 8px 24px rgba(200,16,46,0.4)}
+.chat-fab:hover{transform:scale(1.1)}
+.chat-badge{position:absolute;top:-5px;right:-5px;width:18px;height:18px;background:#22c55e;border-radius:50%;font-size:0.6rem;font-weight:700;display:flex;align-items:center;justify-content:center;color:#fff}
+.chat-window{position:fixed;bottom:6rem;left:2rem;width:340px;background:var(--white);border:1px solid var(--border);box-shadow:0 20px 60px rgba(0,0,0,0.15);z-index:901;display:none;flex-direction:column;height:500px;transition:all 0.3s}
+.chat-window.open{display:flex}
+.chat-header{background:var(--black);color:#fff;padding:1rem 1.2rem;display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
+.chat-header-left{display:flex;align-items:center;gap:0.8rem}
+.chat-av{width:36px;height:36px;background:var(--red);display:flex;align-items:center;justify-content:center;font-family:var(--fc);font-size:0.9rem;font-weight:700}
+.chat-name{font-family:var(--fc);font-size:0.85rem;font-weight:700;text-transform:uppercase}
+.chat-status{font-size:0.65rem;color:#22c55e;display:flex;align-items:center;gap:0.3rem}
+.chat-status::before{content:'';width:5px;height:5px;background:#22c55e;border-radius:50%}
+.chat-close{background:none;border:none;color:rgba(255,255,255,0.5);font-size:1.1rem;cursor:pointer;transition:color 0.2s}
+.chat-close:hover{color:#fff}
+.chat-msgs{flex:1;overflow-y:auto;padding:1rem;display:flex;flex-direction:column;gap:0.8rem;background:var(--off)}
+.chat-msg{display:flex;flex-direction:column;max-width:80%}
+.chat-msg.own{align-self:flex-end;align-items:flex-end}
+.chat-msg.other{align-self:flex-start}
+.msg-bubble{padding:0.6rem 0.9rem;font-size:0.82rem;line-height:1.5}
+.chat-msg.own .msg-bubble{background:var(--red);color:#fff}
+.chat-msg.other .msg-bubble{background:var(--white);color:var(--text);border:1px solid var(--border)}
+.msg-time{font-size:0.62rem;color:var(--light);margin-top:0.25rem}
+.chat-login-prompt{padding:1rem;text-align:center;background:rgba(200,16,46,0.05);border-top:1px solid var(--border)}
+.chat-login-prompt p{font-size:0.8rem;color:var(--muted);margin-bottom:0.6rem}
+.chat-input-row{display:flex;border-top:1px solid var(--border);flex-shrink:0}
+.chat-input{flex:1;padding:0.8rem 1rem;border:none;background:transparent;font-family:var(--fb);font-size:0.85rem;outline:none}
+.chat-send{width:46px;height:46px;background:var(--red);color:#fff;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background 0.2s}
+.chat-send:hover{background:var(--red2)}
+.typing-indicator{display:flex;align-items:center;gap:3px;padding:0.5rem 0.8rem;background:var(--white);border:1px solid var(--border);width:fit-content}
+.typing-dot{width:4px;height:4px;background:var(--muted);border-radius:50%;animation:tdot 1.2s ease-in-out infinite}
+.typing-dot:nth-child(2){animation-delay:0.2s}
+.typing-dot:nth-child(3){animation-delay:0.4s}
+@keyframes tdot{0%,80%,100%{opacity:0.3;transform:translateY(0)}40%{opacity:1;transform:translateY(-4px)}}
+
+/* WA FAB */
+.wa-fab{position:fixed;bottom:2rem;right:2rem;width:54px;height:54px;background:#25D366;color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.4rem;box-shadow:0 8px 24px rgba(37,211,102,0.4);z-index:900;transition:transform 0.3s;cursor:pointer}
+.wa-fab:hover{transform:scale(1.1)}
+
+/* TOAST */
+#toast{position:fixed;bottom:7rem;left:50%;transform:translateX(-50%) translateY(100px);background:var(--black);color:#fff;padding:0.8rem 2rem;font-family:var(--fc);font-size:0.82rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;z-index:9999;opacity:0;transition:transform 0.4s,opacity 0.4s;border-left:3px solid var(--red)}
+#toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+
+/* REVEAL */
+.rv{opacity:0;transform:translateY(28px);transition:opacity 0.7s ease,transform 0.7s ease}
+.rv.vis{opacity:1;transform:none}
+.rv-l{opacity:0;transform:translateX(-28px);transition:opacity 0.7s ease,transform 0.7s ease}
+.rv-l.vis{opacity:1;transform:none}
+.rv-r{opacity:0;transform:translateX(28px);transition:opacity 0.7s ease,transform 0.7s ease}
+.rv-r.vis{opacity:1;transform:none}
+.d1{transition-delay:0.1s}.d2{transition-delay:0.2s}.d3{transition-delay:0.3s}.d4{transition-delay:0.4s}
+
+/* SPINNER */
+.spin{display:inline-block;width:16px;height:16px;border:2px solid rgba(255,255,255,0.3);border-top-color:#fff;border-radius:50%;animation:spin 0.7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+
+<div id="sp"></div>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="ld-logo">Sub<span>byte</span></div>
+  <div class="ld-bar"><div class="ld-fill"></div></div>
+</div>
+
+<!-- WA FAB -->
+<a href="https://wa.me/923XXXXXXXXX" target="_blank" class="wa-fab" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+
+<!-- CHAT FAB -->
+<div class="chat-fab" id="chatFab" title="Live Chat">
+  <i class="fas fa-comment-dots"></i>
+  <span class="chat-badge">1</span>
+</div>
+
+<!-- CHAT WINDOW -->
+<div class="chat-window" id="chatWindow">
+  <div class="chat-header">
+    <div class="chat-header-left">
+      <div class="chat-av">MS</div>
+      <div>
+        <div class="chat-name">Muhammad Subhan</div>
+        <div class="chat-status">Online — replies in minutes</div>
+      </div>
+    </div>
+    <button class="chat-close" id="chatClose"><i class="fas fa-times"></i></button>
+  </div>
+  <div class="chat-msgs" id="chatMsgs">
+    <div class="chat-msg other">
+      <div class="msg-bubble">👋 Hi! I'm Subhan. How can I help you today? Feel free to ask about my services, pricing, or anything else!</div>
+      <div class="msg-time">Just now</div>
+    </div>
+  </div>
+  <div id="chatLoginPrompt" class="chat-login-prompt" style="display:none">
+    <p>Please sign in to send messages</p>
+    <button class="btn-red" style="width:100%;justify-content:center;font-size:0.72rem" onclick="openModal('login')">Sign In to Chat</button>
+  </div>
+  <div class="chat-input-row" id="chatInputRow">
+    <input type="text" class="chat-input" id="chatInput" placeholder="Type a message..."/>
+    <button class="chat-send" id="chatSendBtn"><i class="fas fa-paper-plane"></i></button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div id="toast"></div>
+
+<!-- AUTH MODAL -->
+<div class="modal-bg" id="authModal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal()"><i class="fas fa-times"></i></button>
+    <div class="modal-logo">Sub<span>byte</span></div>
+    <div class="modal-sub">Your account on Subbyte Portfolio</div>
+    <div class="modal-tabs">
+      <button class="modal-tab active" onclick="switchTab('login')">Sign In</button>
+      <button class="modal-tab" onclick="switchTab('register')">Register</button>
+      <button class="modal-tab" onclick="switchTab('forgot')">Forgot Password</button>
+    </div>
+    <!-- LOGIN -->
+    <div class="modal-panel active" id="panelLogin">
+      <div class="modal-error" id="loginErr"></div>
+      <div class="modal-success" id="loginSuc"></div>
+      <div class="mfg"><label>Email Address</label><input type="email" id="loginEmail" placeholder="you@example.com"/></div>
+      <div class="mfg"><label>Password</label><input type="password" id="loginPass" placeholder="Your password"/></div>
+      <button class="modal-btn" onclick="doLogin()"><span id="loginBtnTxt">Sign In</span></button>
+      <div class="modal-divider"><span>or</span></div>
+      <button class="modal-btn google" onclick="doGoogleLogin()"><i class="fab fa-google" style="color:#EA4335"></i> Continue with Google</button>
+      <span class="modal-link" onclick="switchTab('forgot')">Forgot your password?</span>
+    </div>
+    <!-- REGISTER -->
+    <div class="modal-panel" id="panelRegister">
+      <div class="modal-error" id="regErr"></div>
+      <div class="modal-success" id="regSuc"></div>
+      <div class="mfg"><label>Full Name</label><input type="text" id="regName" placeholder="Muhammad Ali"/></div>
+      <div class="mfg"><label>Email Address</label><input type="email" id="regEmail" placeholder="you@example.com"/></div>
+      <div class="mfg"><label>Password</label><input type="password" id="regPass" placeholder="Min. 6 characters"/></div>
+      <button class="modal-btn" onclick="doRegister()"><span id="regBtnTxt">Create Account</span></button>
+      <div class="modal-divider"><span>or</span></div>
+      <button class="modal-btn google" onclick="doGoogleLogin()"><i class="fab fa-google" style="color:#EA4335"></i> Continue with Google</button>
+    </div>
+    <!-- FORGOT -->
+    <div class="modal-panel" id="panelForgot">
+      <div class="modal-error" id="fgtErr"></div>
+      <div class="modal-success" id="fgtSuc"></div>
+      <div class="mfg"><label>Email Address</label><input type="email" id="fgtEmail" placeholder="you@example.com"/></div>
+      <button class="modal-btn" onclick="doForgot()"><span id="fgtBtnTxt">Send Reset Email</span></button>
+      <span class="modal-link" onclick="switchTab('login')">← Back to Sign In</span>
+    </div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <div class="nav-logo">Sub<span>byte</span></div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#hero" class="active">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#portfolio">Work</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-right">
+      <button class="nav-auth-btn" id="navLoginBtn" onclick="openModal('login')"><i class="fas fa-user"></i> Sign In</button>
+      <div class="user-menu" id="userMenu">
+        <div id="userAvatar" onclick="toggleUserMenu()">MS</div>
+        <div class="user-dropdown" id="userDropdown">
+          <div class="ud-header">
+            <div class="ud-name" id="udName">User</div>
+            <div class="ud-email" id="udEmail">user@email.com</div>
+          </div>
+          <button class="ud-item"><i class="fas fa-user"></i> My Profile</button>
+          <button class="ud-item"><i class="fas fa-receipt"></i> My Orders</button>
+          <button class="ud-item"><i class="fas fa-comment-dots"></i> Chat History</button>
+          <button class="ud-item danger" onclick="doLogout()"><i class="fas fa-sign-out-alt"></i> Sign Out</button>
+        </div>
+      </div>
+      <a href="#contact" class="nav-cta">Hire Me</a>
+      <div class="ham" id="ham"><span></span><span></span><span></span></div>
+    </div>
+  </div>
+</nav>
+
+<!-- MARQUEE -->
+<div class="marquee-strip">
+  <div class="marquee-inner" id="marqueeInner"></div>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow rv"><span class="hero-dot"></span> Available for freelance work</div>
+    <h1 class="hero-h1 rv d1"><em>Muhammad Subhan</em><span id="typedText"></span><span class="tcur"></span></h1>
+    <p class="hero-sub rv d2">Transforming ideas into powerful digital experiences — pixel-perfect, fast, and built to impress.</p>
+    <div class="hero-btns rv d3">
+      <a href="#contact" class="btn-r"><i class="fas fa-paper-plane"></i> Hire Me</a>
+      <a href="#pricing" class="btn-r"><i class="fas fa-tag"></i> View Pricing</a>
+      <a href="#portfolio" class="btn-w"><i class="fas fa-briefcase"></i> My Work</a>
+      <a href="#" id="cvBtn" class="btn-w"><i class="fas fa-download"></i> Download CV</a>
+    </div>
+    <div class="hero-stats rv d4">
+      <div><div class="hstat-n">4+</div><div class="hstat-l">Years Exp.</div></div>
+      <div><div class="hstat-n">100+</div><div class="hstat-l">Projects</div></div>
+      <div><div class="hstat-n">50+</div><div class="hstat-l">Clients</div></div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-img-box">
+      <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=900&q=80" alt="Developer workspace"/>
+      <div class="hero-img-overlay"></div>
+      <div class="hero-badge-r"><div class="bn">4+</div><div class="bl">Years of Excellence</div></div>
+    </div>
+  </div>
+  <div class="hero-scroll"><span>scroll</span><div class="scroll-line"></div></div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="section-pad">
+  <div class="wrap">
+    <div class="about-grid">
+      <div class="about-img-side rv-l">
+        <div class="about-img-main">
+          <img src="https://images.unsplash.com/photo-1555099962-4199c345e5dd?w=800&q=80" alt="Muhammad Subhan — Frontend Developer"/>
+          <div class="img-overlay"></div>
+        </div>
+        <div class="about-tag-box">
+          <div class="num">100%</div>
+          <div class="lbl">Satisfaction Rate</div>
+        </div>
+      </div>
+      <div class="about-text rv-r">
+        <div class="sec-label"><i class="fas fa-user"></i> About Me</div>
+        <h2 class="sec-h2">Building Digital<br><em>Experiences</em><br>with Precision</h2>
+        <div class="about-story">
+          <p>I'm <strong>Muhammad Subhan</strong>, a passionate Frontend Developer, Web Designer, and Graphic Designer based in Pakistan. I specialize in creating modern, responsive websites and beautiful digital experiences.</p>
+          <p>From pixel-perfect UI designs to robust web applications with Firebase backends, I bring creative ideas to life. My work spans <strong>custom websites, landing pages, dashboards, logo design, and much more</strong>.</p>
+        </div>
+        <div class="pill-row">
+          <span class="pill">HTML5</span><span class="pill">CSS3</span><span class="pill">JavaScript</span><span class="pill">Bootstrap</span><span class="pill">Firebase</span><span class="pill">PHP</span><span class="pill">GitHub</span><span class="pill">Figma</span><span class="pill">Adobe PS</span>
+        </div>
+        <div class="about-stats">
+          <div class="astat"><div class="astat-num">4+</div><div class="astat-lbl">Years</div></div>
+          <div class="astat"><div class="astat-num">100+</div><div class="astat-lbl">Projects</div></div>
+          <div class="astat"><div class="astat-num">50+</div><div class="astat-lbl">Clients</div></div>
+          <div class="astat"><div class="astat-num">100%</div><div class="astat-lbl">Satisfaction</div></div>
+        </div>
+        <div class="flex-gap">
+          <a href="#contact" class="btn-red"><i class="fas fa-handshake"></i> Work Together</a>
+          <a href="#portfolio" class="btn-out"><i class="fas fa-eye"></i> View Portfolio</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="gallery-label rv">
+    <div class="sec-label"><i class="fas fa-images"></i> My Work</div>
+    <h2>Recent <em>Work Showcase</em></h2>
+  </div>
+  <div class="gallery-grid rv d1">
+    <div class="gal-item"><img src="https://images.unsplash.com/photo-1547658719-da2b51169166?w=800&q=80" alt="Web Design"/><div class="gal-overlay"><span class="gal-label">Web Development</span></div></div>
+    <div class="gal-item"><img src="https://images.unsplash.com/photo-1561070791-2526d30994b5?w=600&q=80" alt="UI/UX Design"/><div class="gal-overlay"><span class="gal-label">UI/UX Design</span></div></div>
+    <div class="gal-item"><img src="https://images.unsplash.com/photo-1558655146-d09347e92766?w=600&q=80" alt="Graphic Design"/><div class="gal-overlay"><span class="gal-label">Graphic Design</span></div></div>
+    <div class="gal-item"><img src="https://images.unsplash.com/photo-1551650975-87deedd944c3?w=600&q=80" alt="Mobile Design"/><div class="gal-overlay"><span class="gal-label">Mobile UI</span></div></div>
+    <div class="gal-item"><img src="https://images.unsplash.com/photo-1633356122544-f134324a6cee?w=600&q=80" alt="Firebase App"/><div class="gal-overlay"><span class="gal-label">Firebase App</span></div></div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" class="section-pad">
+  <div class="wrap">
+    <div class="services-top rv">
+      <div>
+        <div class="sec-label"><i class="fas fa-cogs"></i> What I Do</div>
+        <h2 class="sec-h2">Services <em>Tailored for You</em></h2>
+      </div>
+      <a href="#pricing" class="btn-red">See Pricing <i class="fas fa-arrow-right"></i></a>
+    </div>
+    <div class="services-grid">
+      <div class="svc-card rv d1"><div class="svc-num">01</div><div class="svc-icon"><i class="fas fa-code"></i></div><div class="svc-title">Web Development</div><p class="svc-desc">Custom websites built from scratch — fast, responsive, and pixel-perfect.</p><ul class="svc-list"><li>Custom Website Development</li><li>Landing Pages & Portfolios</li><li>Firebase Integration</li><li>PHP & API Integration</li><li>Website Redesign</li></ul><a href="#pricing" class="svc-link">Get Quote <i class="fas fa-arrow-right"></i></a></div>
+      <div class="svc-card rv d2"><div class="svc-num">02</div><div class="svc-icon"><i class="fas fa-paint-brush"></i></div><div class="svc-title">Graphic Design</div><p class="svc-desc">Creative visual identity that makes your brand unforgettable.</p><ul class="svc-list"><li>Logo & Brand Identity</li><li>Banner & Poster Design</li><li>Thumbnail Design</li><li>Social Media Graphics</li></ul><a href="#pricing" class="svc-link">View Pricing <i class="fas fa-arrow-right"></i></a></div>
+      <div class="svc-card rv d3"><div class="svc-num">03</div><div class="svc-icon"><i class="fas fa-file-alt"></i></div><div class="svc-title">Professional Services</div><p class="svc-desc">Stand out with custom-crafted personal branding that gets you noticed.</p><ul class="svc-list"><li>Resume / CV Design</li><li>Portfolio Design</li><li>LinkedIn Optimization</li></ul><a href="#pricing" class="svc-link">Order Now <i class="fas fa-arrow-right"></i></a></div>
+      <div class="svc-card rv d1"><div class="svc-num">04</div><div class="svc-icon"><i class="fas fa-rocket"></i></div><div class="svc-title">Deployment & DevOps</div><p class="svc-desc">Get your project live and performing at its best.</p><ul class="svc-list"><li>Vercel Deployment</li><li>GitHub Setup & Versioning</li><li>SEO Optimization</li><li>Performance & Security</li></ul><a href="#pricing" class="svc-link">Learn More <i class="fas fa-arrow-right"></i></a></div>
+      <div class="svc-card rv d2"><div class="svc-num">05</div><div class="svc-icon"><i class="fas fa-layer-group"></i></div><div class="svc-title">UI / UX Design</div><p class="svc-desc">Beautiful interfaces that users love — from wireframe to final design.</p><ul class="svc-list"><li>Wireframing & Prototyping</li><li>Component Library Design</li><li>Responsive UI Systems</li><li>Figma to Code</li></ul><a href="#pricing" class="svc-link">Let's Design <i class="fas fa-arrow-right"></i></a></div>
+      <div class="svc-card rv d3"><div class="svc-num">06</div><div class="svc-icon"><i class="fas fa-briefcase"></i></div><div class="svc-title">Business Websites</div><p class="svc-desc">Professional websites for companies, startups, and local businesses.</p><ul class="svc-list"><li>Multi-page Business Sites</li><li>Admin Dashboards</li><li>E-commerce Solutions</li><li>CMS Integration</li></ul><a href="#pricing" class="svc-link">Start Project <i class="fas fa-arrow-right"></i></a></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing" class="section-pad">
+  <div class="wrap">
+    <div class="pricing-top rv">
+      <div class="sec-label"><i class="fas fa-tag"></i> Freelance Packages</div>
+      <h2>Transparent <em>Pricing Plans</em></h2>
+      <p style="color:rgba(255,255,255,0.4);font-size:0.88rem;margin-top:0.8rem">All prices in PKR — international clients welcome (USD/USD equivalent)</p>
+    </div>
+    <div class="pricing-grid rv d1">
+      <!-- BASIC -->
+      <div class="price-card">
+        <div class="price-plan">Starter</div>
+        <div class="price-desc">Perfect for small projects and individuals needing a clean online presence.</div>
+        <div class="price-amount"><span class="price-cur">PKR</span><span class="price-num">8K</span></div>
+        <div class="price-from">Starting from PKR 8,000 — $28 USD</div>
+        <div class="price-items">
+          <div class="price-item"><i class="fas fa-check"></i><span>1-Page Website / Landing Page</span></div>
+          <div class="price-item"><i class="fas fa-check"></i><span>Mobile Responsive Design</span></div>
+          <div class="price-item"><i class="fas fa-check"></i><span>Contact Form Integration</span></div>
+          <div class="price-item"><i class="fas fa-check"></i><span>Basic SEO Setup</span></div>
+          <div class="price-item"><i class="fas fa-check"></i><span>3 Revision Rounds</span></div>
+          <div class="price-item no"><i class="fas fa-times"></i><span>Firebase/Database</span></div>
+          <div class="price-item no"><i class="fas fa-times"></i><span>Admin Dashboard</span></div>
+          <div class="price-item no"><i class="fas fa-times"></i><span>CMS Integration</span></div>
+        </div>
+        <button class="price-btn sec" onclick="orderPackage('Starter — PKR 8,000')"><i class="fas fa-paper-plane"></i> Get Started</button>
+      </div>
+      <!-- PRO -->
+      <div class="price-card featured">
+        <div class="price-badge">Most Popular</div>
+        <div class="price-plan">Professional</div>
+        <div class="price-desc">Best for businesses and professionals who want a complete digital presence.</div>
+        <div class="price-amount"><span class="price-cur">PKR</span><span class="price-num">25K</span></div>
+        <div class="price-from">Starting from PKR 25,000 — $90 USD</div>
+        <div class="price-items">
+          <div class="price-item"><i class="fas fa-check"></i><span>Multi-Page Website (up to 8 pages)</span></div>
+          <div class="price-item"><i class="fas fa-check"></i><span>Custom UI/UX Design (Figma)</span></div>
+          <div class="price-item"><i class="fas fa-check"></i><span>Firebase Auth & Database</span></div>
+          <div class="price-item"><i class="fas fa-check"></i><span>Admin Dashboard Panel</span></div>
+          <div class="price-item"><i class="fas fa-check"></i><span>Full SEO Optimization</span></div>
+          <div class="price-item"><i class="fas fa-check"></i><span>Vercel / cPanel Deployment</span></div>
+          <div class="price-item"><i class="fas fa-check"></i><span>Unlimited Revisions</span></div>
+          <div class="price-item"><i class="fas fa-check"></i><span>1 Month Free Support</span></div>
+        </div>
+        <button class="price-btn primary" onclick="orderPackage('Professional — PKR 25,000')"><i class="fas fa-paper-plane"></i> Order Now</button>
+      </div>
+      <!-- ENTERPRISE -->
+      <div class="price-card">
+        <div class="price-plan">Enterprise</div>
+        <div class="price-desc">Full-scale solution for businesses needing complex web applications.</div>
+        <div class="price-amount"><span class="price-cur">PKR</span><span class="price-num">60K+</span></div>
+        <div class="price-from">Starting from PKR 60,000 — $215 USD+</div>
+        <div class="price-items">
+          <div class="price-item"><i class="fas fa-check"></i><span>Full-Stack Web Application</span></div>
+          <div class="price-item"><i class="fas fa-check"></i><span>Custom Backend (Firebase/PHP/MySQL)</span></div>
+          <div class="price-item"><i class="fas fa-check"></i><span>Real-time Features & Live Chat</span></div>
+          <div class="price-item"><i class="fas fa-check"></i><span>E-commerce Integration</span></div>
+          <div class="price-item"><i class="fas fa-check"></i><span>Payment Gateway Setup</span></div>
+          <div class="price-item"><i class="fas fa-check"></i><span>Advanced Analytics</span></div>
+          <div class="price-item"><i class="fas fa-check"></i><span>3 Months Free Support</span></div>
+          <div class="price-item"><i class="fas fa-check"></i><span>Source Code Ownership</span></div>
+        </div>
+        <button class="price-btn sec" onclick="orderPackage('Enterprise — PKR 60,000+')"><i class="fas fa-paper-plane"></i> Let's Talk</button>
+      </div>
+    </div>
+    <!-- Addon -->
+    <div style="margin-top:1px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);padding:2rem;margin-top:2rem" class="rv d2">
+      <div style="font-family:var(--fc);font-size:0.75rem;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:rgba(255,255,255,0.4);margin-bottom:1.5rem">Add-On Services</div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(255,255,255,0.06)">
+        <div style="background:var(--black);padding:1.2rem"><div style="font-family:var(--fc);font-size:0.82rem;font-weight:700;color:#fff;margin-bottom:0.3rem">Logo Design</div><div style="font-family:var(--fm);font-size:0.78rem;color:var(--red)">PKR 3,000+</div></div>
+        <div style="background:var(--black);padding:1.2rem"><div style="font-family:var(--fc);font-size:0.82rem;font-weight:700;color:#fff;margin-bottom:0.3rem">Resume / CV</div><div style="font-family:var(--fm);font-size:0.78rem;color:var(--red)">PKR 1,500+</div></div>
+        <div style="background:var(--black);padding:1.2rem"><div style="font-family:var(--fc);font-size:0.82rem;font-weight:700;color:#fff;margin-bottom:0.3rem">SEO Package</div><div style="font-family:var(--fm);font-size:0.78rem;color:var(--red)">PKR 5,000/mo</div></div>
+        <div style="background:var(--black);padding:1.2rem"><div style="font-family:var(--fc);font-size:0.82rem;font-weight:700;color:#fff;margin-bottom:0.3rem">Social Media Kit</div><div style="font-family:var(--fm);font-size:0.78rem;color:var(--red)">PKR 4,000+</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="section-pad">
+  <div class="wrap">
+    <div class="skills-layout">
+      <div class="rv-l">
+        <div class="sec-label"><i class="fas fa-chart-bar"></i> Technical Skills</div>
+        <h2 class="sec-h2">My <em>Skill Set</em></h2>
+        <p style="color:var(--muted);font-size:0.9rem;margin-bottom:2rem;line-height:1.8">Crafted through years of real-world projects and constant learning.</p>
+        <div class="skill-item"><div class="skill-hd"><span class="skill-name"><i class="fab fa-html5"></i> HTML5</span><span class="skill-pct">95%</span></div><div class="skill-track"><div class="skill-fill" data-w="95"></div></div></div>
+        <div class="skill-item"><div class="skill-hd"><span class="skill-name"><i class="fab fa-css3-alt"></i> CSS3 & Animations</span><span class="skill-pct">92%</span></div><div class="skill-track"><div class="skill-fill" data-w="92"></div></div></div>
+        <div class="skill-item"><div class="skill-hd"><span class="skill-name"><i class="fab fa-js-square"></i> JavaScript</span><span class="skill-pct">85%</span></div><div class="skill-track"><div class="skill-fill" data-w="85"></div></div></div>
+        <div class="skill-item"><div class="skill-hd"><span class="skill-name"><i class="fab fa-bootstrap"></i> Bootstrap 5</span><span class="skill-pct">90%</span></div><div class="skill-track"><div class="skill-fill" data-w="90"></div></div></div>
+        <div class="skill-item"><div class="skill-hd"><span class="skill-name"><i class="fas fa-fire"></i> Firebase</span><span class="skill-pct">88%</span></div><div class="skill-track"><div class="skill-fill" data-w="88"></div></div></div>
+        <div class="skill-item"><div class="skill-hd"><span class="skill-name"><i class="fab fa-php"></i> PHP</span><span class="skill-pct">72%</span></div><div class="skill-track"><div class="skill-fill" data-w="72"></div></div></div>
+        <div class="skill-item"><div class="skill-hd"><span class="skill-name"><i class="fas fa-mobile-alt"></i> Responsive Design</span><span class="skill-pct">96%</span></div><div class="skill-track"><div class="skill-fill" data-w="96"></div></div></div>
+      </div>
+      <div class="rv-r d2">
+        <div style="margin-bottom:1px">
+          <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=700&q=80" alt="Coding setup" style="width:100%;height:220px;object-fit:cover;filter:grayscale(20%);margin-bottom:1rem"/>
+        </div>
+        <div class="tools-grid">
+          <div class="tool-box"><div class="tool-box-title">Design Tools</div><div class="tool-chips"><span class="tchip">Figma</span><span class="tchip">Photoshop</span><span class="tchip">Illustrator</span><span class="tchip">Canva Pro</span><span class="tchip">Adobe XD</span></div></div>
+          <div class="tool-box"><div class="tool-box-title">Frameworks</div><div class="tool-chips"><span class="tchip">Bootstrap 5</span><span class="tchip">GSAP</span><span class="tchip">Firebase SDK</span><span class="tchip">AOS</span></div></div>
+          <div class="tool-box"><div class="tool-box-title">Dev Tools</div><div class="tool-chips"><span class="tchip">GitHub</span><span class="tchip">Vercel</span><span class="tchip">VS Code</span><span class="tchip">cPanel</span></div></div>
+          <div class="tool-box"><div class="tool-box-title">Database</div><div class="tool-chips"><span class="tchip">Firestore</span><span class="tchip">MySQL</span><span class="tchip">Firebase Auth</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="portfolio" class="section-pad">
+  <div class="wrap">
+    <div class="port-top rv">
+      <div><div class="sec-label"><i class="fas fa-briefcase"></i> My Work</div><h2 class="sec-h2">Featured <em>Projects</em></h2></div>
+      <a href="https://github.com/" target="_blank" class="btn-out"><i class="fab fa-github"></i> All on GitHub</a>
+    </div>
+    <div class="port-filters rv d1">
+      <button class="flt-btn active" data-filter="all">All</button>
+      <button class="flt-btn" data-filter="web">Web Dev</button>
+      <button class="flt-btn" data-filter="design">Design</button>
+      <button class="flt-btn" data-filter="firebase">Firebase</button>
+    </div>
+    <div class="port-grid">
+      <div class="proj-card rv d1" data-category="firebase"><div class="proj-thumb"><img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=600&q=80" alt="Firebase App"/><div class="proj-overlay"><a href="#" class="ov-btn"><i class="fas fa-external-link-alt"></i> Live</a><a href="#" class="ov-btn"><i class="fab fa-github"></i> Code</a></div></div><div class="proj-info"><div class="proj-cats"><span class="proj-cat">Firebase</span><span class="proj-cat">JavaScript</span></div><div class="proj-title">SubByte Hub — Subscription Tracker</div><p class="proj-desc">Full-stack Firebase app with real-time chat, auth, and subscription management.</p></div></div>
+      <div class="proj-card rv d2" data-category="web"><div class="proj-thumb"><img src="https://images.unsplash.com/photo-1523474253046-8cd2748b5fd2?w=600&q=80" alt="E-Commerce"/><div class="proj-overlay"><a href="#" class="ov-btn"><i class="fas fa-external-link-alt"></i> Live</a><a href="#" class="ov-btn"><i class="fab fa-github"></i> Code</a></div></div><div class="proj-info"><div class="proj-cats"><span class="proj-cat">HTML</span><span class="proj-cat">CSS</span><span class="proj-cat">Bootstrap</span></div><div class="proj-title">E-Commerce Storefront</div><p class="proj-desc">Modern e-commerce UI with product filters, cart system, and mobile-first layout.</p></div></div>
+      <div class="proj-card rv d3" data-category="web"><div class="proj-thumb"><img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&q=80" alt="Dashboard"/><div class="proj-overlay"><a href="#" class="ov-btn"><i class="fas fa-external-link-alt"></i> Live</a><a href="#" class="ov-btn"><i class="fab fa-github"></i> Code</a></div></div><div class="proj-info"><div class="proj-cats"><span class="proj-cat">JavaScript</span><span class="proj-cat">Charts.js</span></div><div class="proj-title">Admin Analytics Dashboard</div><p class="proj-desc">Real-time admin panel with data visualization and user management.</p></div></div>
+      <div class="proj-card rv d1" data-category="design"><div class="proj-thumb"><img src="https://images.unsplash.com/photo-1561070791-2526d30994b5?w=600&q=80" alt="Brand Design"/><div class="proj-overlay"><a href="#" class="ov-btn"><i class="fas fa-eye"></i> View</a></div></div><div class="proj-info"><div class="proj-cats"><span class="proj-cat">Photoshop</span><span class="proj-cat">Illustrator</span></div><div class="proj-title">Brand Identity Package</div><p class="proj-desc">Complete branding: logo, color system, typography, and brand guidelines.</p></div></div>
+      <div class="proj-card rv d2" data-category="web"><div class="proj-thumb"><img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&q=80" alt="Business Website"/><div class="proj-overlay"><a href="#" class="ov-btn"><i class="fas fa-external-link-alt"></i> Live</a><a href="#" class="ov-btn"><i class="fab fa-github"></i> Code</a></div></div><div class="proj-info"><div class="proj-cats"><span class="proj-cat">PHP</span><span class="proj-cat">MySQL</span><span class="proj-cat">Bootstrap</span></div><div class="proj-title">Business Website — ABS Corp</div><p class="proj-desc">Corporate multi-page site with PHP contact form and SEO optimization.</p></div></div>
+      <div class="proj-card rv d3" data-category="design"><div class="proj-thumb"><img src="https://images.unsplash.com/photo-1586281380349-632531db7ed4?w=600&q=80" alt="Resume Design"/><div class="proj-overlay"><a href="#" class="ov-btn"><i class="fas fa-eye"></i> Preview</a></div></div><div class="proj-info"><div class="proj-cats"><span class="proj-cat">Figma</span><span class="proj-cat">Canva</span></div><div class="proj-title">Professional Resume Designs</div><p class="proj-desc">Clean, ATS-friendly resume templates with modern typographic layouts.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials" class="section-pad">
+  <div class="wrap">
+    <div class="testi-top rv"><div class="sec-label"><i class="fas fa-star"></i> Client Reviews</div><h2 class="sec-h2">What <em>Clients Say</em></h2></div>
+    <div class="testi-grid">
+      <div class="testi-card rv d1"><div class="testi-stars">★★★★★</div><div class="testi-q">"</div><p class="testi-text">Subhan delivered exactly what I envisioned, and even improved on it. The website is fast, responsive, and the design is top-notch. I'll definitely work with him again.</p><div class="testi-author"><div class="testi-av"><img src="https://api.dicebear.com/7.x/initials/svg?seed=Ahmed%20Raza&backgroundColor=C8102E&fontFamily=Arial&fontSize=38&textColor=ffffff" alt="Ahmed Raza"/></div><div><div class="testi-name">Ahmed Raza</div><div class="testi-role">Startup Founder, Karachi</div></div></div></div>
+      <div class="testi-card rv d2"><div class="testi-stars">★★★★★</div><div class="testi-q">"</div><p class="testi-text">Amazing graphic work! He designed our complete brand identity from scratch — logo, banners, social templates. The quality was far beyond our expectations.</p><div class="testi-author"><div class="testi-av"><img src="https://api.dicebear.com/7.x/initials/svg?seed=Fatima%20Malik&backgroundColor=b8953f&fontFamily=Arial&fontSize=38&textColor=ffffff" alt="Fatima Malik"/></div><div><div class="testi-name">Fatima Malik</div><div class="testi-role">Marketing Manager</div></div></div></div>
+      <div class="testi-card rv d3"><div class="testi-stars">★★★★★</div><div class="testi-q">"</div><p class="testi-text">The Firebase app Subhan built for us is seamless. Real-time updates, clean UI, and the code is well-structured. Highly recommend for any web project.</p><div class="testi-author"><div class="testi-av"><img src="https://api.dicebear.com/7.x/initials/svg?seed=Usman%20Tariq&backgroundColor=111111&fontFamily=Arial&fontSize=38&textColor=ffffff" alt="Usman Tariq"/></div><div><div class="testi-name">Usman Tariq</div><div class="testi-role">Tech Lead, Remote Team</div></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section id="why" class="section-pad">
+  <div class="why-bg-txt">SUBBYTE</div>
+  <div class="wrap">
+    <div class="why-top rv"><div class="sec-label"><i class="fas fa-trophy"></i> Why Me</div><h2>Why <em>Choose Subbyte</em></h2></div>
+    <div class="why-grid">
+      <div class="why-card rv d1"><div class="why-icon"><i class="fas fa-bolt"></i></div><div class="why-title">Fast Delivery</div><p class="why-desc">Quick turnarounds without sacrificing quality. On-time, every time.</p></div>
+      <div class="why-card rv d2"><div class="why-icon"><i class="fas fa-mobile-alt"></i></div><div class="why-title">Responsive Design</div><p class="why-desc">Perfect on mobile, tablet, and desktop screens every time.</p></div>
+      <div class="why-card rv d3"><div class="why-icon"><i class="fas fa-code"></i></div><div class="why-title">Clean Code</div><p class="why-desc">Well-structured, commented, and maintainable code always.</p></div>
+      <div class="why-card rv d4"><div class="why-icon"><i class="fas fa-search"></i></div><div class="why-title">SEO Friendly</div><p class="why-desc">Built with SEO best practices so your site ranks and gets found.</p></div>
+      <div class="why-card rv d1"><div class="why-icon"><i class="fas fa-palette"></i></div><div class="why-title">Modern UI/UX</div><p class="why-desc">Cutting-edge design trends applied with purpose and precision.</p></div>
+      <div class="why-card rv d2"><div class="why-icon"><i class="fas fa-headset"></i></div><div class="why-title">24/7 Support</div><p class="why-desc">Available for questions, updates, and revisions anytime.</p></div>
+      <div class="why-card rv d3"><div class="why-icon"><i class="fas fa-lock"></i></div><div class="why-title">Secure & Private</div><p class="why-desc">Projects built with security best practices. Data stays safe.</p></div>
+      <div class="why-card rv d4"><div class="why-icon"><i class="fas fa-star"></i></div><div class="why-title">Premium Quality</div><p class="why-desc">Every detail crafted to meet the highest professional standards.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section id="stats">
+  <div class="wrap-narrow">
+    <div class="stats-inner rv">
+      <div class="stat-box"><div class="stat-n">100+</div><div class="stat-l">Projects Completed</div></div>
+      <div class="stat-box"><div class="stat-n">50+</div><div class="stat-l">Happy Clients</div></div>
+      <div class="stat-box"><div class="stat-n">4+</div><div class="stat-l">Years Experience</div></div>
+      <div class="stat-box"><div class="stat-n">100%</div><div class="stat-l">Satisfaction Rate</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="section-pad">
+  <div class="wrap">
+    <div style="text-align:center;margin-bottom:4rem" class="rv">
+      <div class="sec-label" style="justify-content:center"><i class="fas fa-envelope"></i> Get In Touch</div>
+      <h2 class="sec-h2">Let's <em>Work Together</em></h2>
+    </div>
+    <div class="contact-grid">
+      <div class="rv-l">
+        <h3 style="font-family:var(--fc);font-size:1.4rem;font-weight:900;text-transform:uppercase;margin-bottom:0.8rem">Let's Start a Conversation</h3>
+        <p style="color:var(--muted);font-size:0.9rem;line-height:1.8">Whether you need a website, graphic design, or want to discuss your project — I'm always available.</p>
+        <div class="c-items">
+          <div class="c-item"><div class="c-icon"><i class="fas fa-envelope"></i></div><div><div class="c-lbl">Email</div><div class="c-val">subhan@subbyte.dev</div></div></div>
+          <div class="c-item"><div class="c-icon"><i class="fab fa-whatsapp"></i></div><div><div class="c-lbl">WhatsApp</div><div class="c-val">+92 3190316199</div></div></div>
+          <div class="c-item"><div class="c-icon"><i class="fas fa-map-marker-alt"></i></div><div><div class="c-lbl">Location</div><div class="c-val">Pakistan 🇵🇰</div></div></div>
+          <div class="c-item"><div class="c-icon"><i class="fas fa-clock"></i></div><div><div class="c-lbl">Response Time</div><div class="c-val">Within 24 Hours</div></div></div>
+        </div>
+        <div class="c-socials">
+          <a href="https://github.com/" target="_blank" class="csoc"><i class="fab fa-github"></i></a>
+          <a href="https://linkedin.com/" target="_blank" class="csoc"><i class="fab fa-linkedin-in"></i></a>
+          <a href="https://instagram.com/" target="_blank" class="csoc"><i class="fab fa-instagram"></i></a>
+          <a href="https://wa.me/923190316199" target="_blank" class="csoc" style="background:#25D366;color:#fff"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+      <div class="rv-r d2">
+        <div class="contact-form-box">
+          <div class="form-row">
+            <div class="fg"><label>Your Name *</label><input type="text" id="cName" placeholder="Muhammad Ali"/></div>
+            <div class="fg"><label>Email Address *</label><input type="email" id="cEmail" placeholder="you@example.com"/></div>
+          </div>
+          <div class="fg"><label>Service *</label>
+            <select id="cSubject">
+              <option value="">Select a service...</option>
+              <option>Web Development — Starter PKR 8,000</option>
+              <option>Web Development — Professional PKR 25,000</option>
+              <option>Web Development — Enterprise PKR 60,000+</option>
+              <option>Graphic Design / Logo</option>
+              <option>Resume / CV Design</option>
+              <option>Firebase App</option>
+              <option>UI/UX Design</option>
+              <option>SEO / Deployment</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="fg"><label>Your Message *</label><textarea id="cMsg" placeholder="Tell me about your project, timeline, and budget..."></textarea></div>
+          <button class="btn-full" id="sendBtn"><i class="fas fa-paper-plane"></i> Send Message</button>
+          <p class="form-note"><i class="fas fa-lock"></i> Your information is 100% private and never shared.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="fl-logo">Sub<span>byte</span>.</div>
+        <p>Muhammad Subhan — Frontend Developer, Web Designer & Graphic Designer. Transforming ideas into powerful digital experiences, one project at a time.</p>
+        <div class="fl-socs">
+          <a href="https://github.com/" target="_blank" class="flsoc"><i class="fab fa-github"></i></a>
+          <a href="https://linkedin.com/" target="_blank" class="flsoc"><i class="fab fa-linkedin-in"></i></a>
+          <a href="https://instagram.com/" target="_blank" class="flsoc"><i class="fab fa-instagram"></i></a>
+          <a href="https://wa.me/923190316199" target="_blank" class="flsoc"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+      <div class="footer-col"><h4>Quick Links</h4><ul><li><a href="#hero">Home</a></li><li><a href="#about">About Me</a></li><li><a href="#services">Services</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#portfolio">Portfolio</a></li><li><a href="#contact">Contact</a></li></ul></div>
+      <div class="footer-col"><h4>Services</h4><ul><li><a href="#services">Web Development</a></li><li><a href="#services">Graphic Design</a></li><li><a href="#services">UI/UX Design</a></li><li><a href="#services">Resume Design</a></li><li><a href="#services">Firebase Apps</a></li><li><a href="#services">SEO & Deployment</a></li></ul></div>
+      <div class="footer-col"><h4>Contact</h4><ul><li><a href="mailto:subhan@subbyte.dev">subhan@subbyte.dev</a></li><li><a href="https://wa.me/923XXXXXXXXX">WhatsApp</a></li><li><a href="#">Pakistan 🇵🇰</a></li><li><a href="https://github.com/">GitHub</a></li><li><a href="https://linkedin.com/">LinkedIn</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">
+      <div>© 2026 <span>Subbyte</span> — Muhammad Subhan. All rights reserved.</div>
+      <div>Made with <span>♥</span> in Pakistan</div>
+    </div>
+  </div>
+</footer>
+
+<!-- FIREBASE + APP SCRIPTS -->
+<script type="module">
+// ========================
+// FIREBASE SETUP
+// ========================
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, sendPasswordResetEmail, GoogleAuthProvider, signInWithPopup, updateProfile } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore, collection, addDoc, getDocs, query, orderBy, onSnapshot, serverTimestamp, doc, setDoc, updateDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyAYxmBWMtoE36-pOWNVSyYcewj3s5xtBNQ",
+  authDomain: "subbyte-b6a23.firebaseapp.com",
+  projectId: "subbyte-b6a23",
+  storageBucket: "subbyte-b6a23.firebasestorage.app",
+  messagingSenderId: "622378097362",
+  appId: "1:622378097362:web:d9b2d2a971698b8afd2b0b",
+  measurementId: "G-Q5YLJ56FK0"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+const googleProvider = new GoogleAuthProvider();
+
+// ========================
+// AUTH STATE
+// ========================
+let currentUser = null;
+
+onAuthStateChanged(auth, async (user) => {
+  currentUser = user;
+  const loginBtn = document.getElementById('navLoginBtn');
+  const uAvatar = document.getElementById('userAvatar');
+
+  if (user) {
+    loginBtn.style.display = 'none';
+    uAvatar.classList.add('show');
+    const initials = (user.displayName || user.email).slice(0,2).toUpperCase();
+    uAvatar.textContent = initials;
+    document.getElementById('udName').textContent = user.displayName || 'User';
+    document.getElementById('udEmail').textContent = user.email;
+    closeModal();
+    // Log login activity
+    await logActivity(user.uid, 'session_active', { email: user.email, name: user.displayName });
+    // Init chat
+    initChat(user);
+    showChatInput();
+  } else {
+    loginBtn.style.display = 'flex';
+    uAvatar.classList.remove('show');
+    showChatLoginPrompt();
+  }
+});
+
+// ========================
+// LOG ACTIVITY TO FIRESTORE
+// ========================
+async function logActivity(uid, type, data={}) {
+  try {
+    await addDoc(collection(db, 'user_activity'), {
+      uid, type, data,
+      timestamp: serverTimestamp(),
+      userAgent: navigator.userAgent
+    });
+  } catch(e) { console.log('Log error:', e); }
+}
+
+// Save user profile to Firestore
+async function saveUserProfile(user) {
+  try {
+    await setDoc(doc(db, 'users', user.uid), {
+      uid: user.uid,
+      name: user.displayName || '',
+      email: user.email,
+      photoURL: user.photoURL || '',
+      createdAt: serverTimestamp(),
+      lastSeen: serverTimestamp()
+    }, { merge: true });
+  } catch(e) { console.log('Profile save error:', e); }
+}
+
+// ========================
+// REGISTER
+// ========================
+window.doRegister = async function() {
+  const name = document.getElementById('regName').value.trim();
+  const email = document.getElementById('regEmail').value.trim();
+  const pass = document.getElementById('regPass').value;
+  const err = document.getElementById('regErr');
+  const suc = document.getElementById('regSuc');
+  const btn = document.getElementById('regBtnTxt');
+
+  err.classList.remove('show'); suc.classList.remove('show');
+  if (!name || !email || !pass) { err.textContent = 'Please fill all fields.'; err.classList.add('show'); return; }
+  if (pass.length < 6) { err.textContent = 'Password must be at least 6 characters.'; err.classList.add('show'); return; }
+
+  btn.innerHTML = '<span class="spin"></span>';
+  try {
+    const cred = await createUserWithEmailAndPassword(auth, email, pass);
+    await updateProfile(cred.user, { displayName: name });
+    await saveUserProfile(cred.user);
+    await logActivity(cred.user.uid, 'register', { name, email, method: 'email' });
+    suc.textContent = '✓ Account created! Welcome to Subbyte.';
+    suc.classList.add('show');
+    toast('✓ Welcome to Subbyte!');
+  } catch(e) {
+    err.textContent = fbErr(e.code);
+    err.classList.add('show');
+  }
+  btn.textContent = 'Create Account';
+};
+
+// ========================
+// LOGIN
+// ========================
+window.doLogin = async function() {
+  const email = document.getElementById('loginEmail').value.trim();
+  const pass = document.getElementById('loginPass').value;
+  const err = document.getElementById('loginErr');
+  const btn = document.getElementById('loginBtnTxt');
+
+  err.classList.remove('show');
+  if (!email || !pass) { err.textContent = 'Please fill all fields.'; err.classList.add('show'); return; }
+
+  btn.innerHTML = '<span class="spin"></span>';
+  try {
+    const cred = await signInWithEmailAndPassword(auth, email, pass);
+    await saveUserProfile(cred.user);
+    await logActivity(cred.user.uid, 'login', { method: 'email' });
+    toast('✓ Welcome back!');
+  } catch(e) {
+    err.textContent = fbErr(e.code);
+    err.classList.add('show');
+  }
+  btn.textContent = 'Sign In';
+};
+
+// ========================
+// GOOGLE LOGIN
+// ========================
+window.doGoogleLogin = async function() {
+  try {
+    const result = await signInWithPopup(auth, googleProvider);
+    await saveUserProfile(result.user);
+    await logActivity(result.user.uid, 'login', { method: 'google' });
+    toast('✓ Signed in with Google!');
+  } catch(e) {
+    toast('Google sign-in failed. Try again.');
+  }
+};
+
+// ========================
+// FORGOT PASSWORD
+// ========================
+window.doForgot = async function() {
+  const email = document.getElementById('fgtEmail').value.trim();
+  const err = document.getElementById('fgtErr');
+  const suc = document.getElementById('fgtSuc');
+  const btn = document.getElementById('fgtBtnTxt');
+
+  err.classList.remove('show'); suc.classList.remove('show');
+  if (!email) { err.textContent = 'Please enter your email.'; err.classList.add('show'); return; }
+
+  btn.innerHTML = '<span class="spin"></span>';
+  try {
+    await sendPasswordResetEmail(auth, email);
+    await logActivity('unknown', 'forgot_password', { email });
+    suc.textContent = '✓ Password reset email sent! Check your inbox.';
+    suc.classList.add('show');
+    toast('✓ Reset email sent!');
+  } catch(e) {
+    err.textContent = fbErr(e.code);
+    err.classList.add('show');
+  }
+  btn.textContent = 'Send Reset Email';
+};
+
+// ========================
+// LOGOUT
+// ========================
+window.doLogout = async function() {
+  if (currentUser) await logActivity(currentUser.uid, 'logout', {});
+  await signOut(auth);
+  document.getElementById('userMenu').classList.remove('open');
+  toast('Signed out successfully.');
+};
+
+// ========================
+// LIVE CHAT
+// ========================
+let chatUnsubscribe = null;
+
+function initChat(user) {
+  if (chatUnsubscribe) chatUnsubscribe();
+  const q = query(collection(db, 'live_chat'), orderBy('timestamp', 'asc'));
+  chatUnsubscribe = onSnapshot(q, (snap) => {
+    const msgs = document.getElementById('chatMsgs');
+    msgs.innerHTML = '';
+    if (snap.empty) {
+      msgs.innerHTML = '<div class="chat-msg other"><div class="msg-bubble">👋 Hi! I\'m Subhan. How can I help you today?</div><div class="msg-time">Just now</div></div>';
+    }
+    snap.forEach(d => {
+      const data = d.data();
+      const isOwn = data.uid === user.uid;
+      const time = data.timestamp?.toDate ? data.timestamp.toDate().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}) : 'Just now';
+      msgs.innerHTML += `<div class="chat-msg ${isOwn?'own':'other'}"><div class="msg-bubble">${escHtml(data.message)}</div><div class="msg-time">${data.displayName||'User'} · ${time}</div></div>`;
+    });
+    msgs.scrollTop = msgs.scrollHeight;
+  });
+}
+
+async function sendChatMsg() {
+  if (!currentUser) { toast('Please sign in to chat.'); openModal('login'); return; }
+  const input = document.getElementById('chatInput');
+  const msg = input.value.trim();
+  if (!msg) return;
+  input.value = '';
+  try {
+    await addDoc(collection(db, 'live_chat'), {
+      uid: currentUser.uid,
+      displayName: currentUser.displayName || currentUser.email.split('@')[0],
+      email: currentUser.email,
+      message: msg,
+      timestamp: serverTimestamp()
+    });
+    // Auto response simulation
+    setTimeout(async () => {
+      const responses = [
+        "Thanks for reaching out! I'll get back to you shortly. 😊",
+        "Got your message! I'm available now — what's your project about?",
+        "Hi! Thanks for the message. Feel free to share more details about your project.",
+        "Hey! I saw your message. Let's discuss your project — what do you need help with?"
+      ];
+      if (msg.toLowerCase().includes('price') || msg.toLowerCase().includes('cost') || msg.toLowerCase().includes('pkr')) {
+        await addDoc(collection(db, 'live_chat'), { uid: 'subbyte_admin', displayName: 'Muhammad Subhan', email: 'subhan@subbyte.dev', message: 'For pricing, please check my Pricing section above, or tell me your requirements and I\'ll give you a custom quote! 💼', timestamp: serverTimestamp() });
+      } else {
+        await addDoc(collection(db, 'live_chat'), { uid: 'subbyte_admin', displayName: 'Muhammad Subhan', email: 'subhan@subbyte.dev', message: responses[Math.floor(Math.random()*responses.length)], timestamp: serverTimestamp() });
+      }
+    }, 1500);
+  } catch(e) { toast('Failed to send message.'); }
+}
+
+document.getElementById('chatSendBtn').addEventListener('click', sendChatMsg);
+document.getElementById('chatInput').addEventListener('keydown', e => { if(e.key==='Enter') sendChatMsg(); });
+
+function showChatInput() {
+  document.getElementById('chatInputRow').style.display = 'flex';
+  document.getElementById('chatLoginPrompt').style.display = 'none';
+}
+function showChatLoginPrompt() {
+  document.getElementById('chatInputRow').style.display = 'none';
+  document.getElementById('chatLoginPrompt').style.display = 'block';
+}
+
+// ========================
+// CONTACT FORM → FIRESTORE
+// ========================
+document.getElementById('sendBtn').addEventListener('click', async () => {
+  const name = document.getElementById('cName').value.trim();
+  const email = document.getElementById('cEmail').value.trim();
+  const subject = document.getElementById('cSubject').value;
+  const msg = document.getElementById('cMsg').value.trim();
+  if (!name||!email||!subject||!msg) { toast('⚠ Please fill all fields.'); return; }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { toast('⚠ Invalid email address.'); return; }
+
+  const btn = document.getElementById('sendBtn');
+  btn.innerHTML = '<span class="spin"></span> Sending...';
+  btn.disabled = true;
+
+  try {
+    await addDoc(collection(db, 'contact_messages'), {
+      name, email, subject, message: msg,
+      uid: currentUser?.uid || null,
+      timestamp: serverTimestamp(),
+      status: 'new'
+    });
+    // Also open WhatsApp
+    const wa = `https://wa.me/923XXXXXXXXX?text=Hi Subhan! I'm ${encodeURIComponent(name)}. Service: ${encodeURIComponent(subject)}. ${encodeURIComponent(msg)}`;
+    window.open(wa, '_blank');
+    toast('✓ Message sent! Opening WhatsApp...');
+    document.getElementById('cName').value = '';
+    document.getElementById('cEmail').value = '';
+    document.getElementById('cSubject').value = '';
+    document.getElementById('cMsg').value = '';
+  } catch(e) {
+    toast('⚠ Failed to send. Try WhatsApp directly.');
+  }
+
+  btn.innerHTML = '<i class="fas fa-paper-plane"></i> Send Message';
+  btn.disabled = false;
+});
+
+// Order Package button
+window.orderPackage = function(pkg) {
+  document.getElementById('cSubject').value = pkg.includes('Starter') ? 'Web Development — Starter PKR 8,000' : pkg.includes('Professional') ? 'Web Development — Professional PKR 25,000' : 'Web Development — Enterprise PKR 60,000+';
+  document.getElementById('contact').scrollIntoView({behavior:'smooth'});
+  toast('✓ Package selected! Fill the form to proceed.');
+};
+
+// Firebase error messages
+function fbErr(code) {
+  const m = {
+    'auth/user-not-found':'No account found with this email.',
+    'auth/wrong-password':'Incorrect password. Try again.',
+    'auth/email-already-in-use':'This email is already registered.',
+    'auth/weak-password':'Password is too weak (min 6 chars).',
+    'auth/invalid-email':'Invalid email address.',
+    'auth/too-many-requests':'Too many attempts. Please wait.',
+    'auth/invalid-credential':'Invalid email or password.'
+  };
+  return m[code] || 'Something went wrong. Try again.';
+}
+
+function escHtml(s) { return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+</script>
+
+<script>
+// ========================
+// NON-MODULE SCRIPTS
+// ========================
+
+// LOADER
+window.addEventListener('load', () => setTimeout(() => document.getElementById('loader').classList.add('out'), 2000));
+
+// SCROLL PROGRESS
+window.addEventListener('scroll', () => {
+  const d = document.documentElement;
+  document.getElementById('sp').style.width = (d.scrollTop/(d.scrollHeight-d.clientHeight)*100) + '%';
+});
+
+// NAV SCROLL + ACTIVE
+const nav = document.getElementById('navbar');
+const navSections = document.querySelectorAll('section[id]');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 80);
+  navSections.forEach(s => {
+    if (window.scrollY >= s.offsetTop-150 && window.scrollY < s.offsetTop-150+s.offsetHeight) {
+      document.querySelectorAll('.nav-links a').forEach(l => l.classList.remove('active'));
+      const a = document.querySelector(`.nav-links a[href="#${s.id}"]`);
+      if (a) a.classList.add('active');
+    }
+  });
+});
+
+// HAMBURGER
+const ham = document.getElementById('ham');
+const nl = document.getElementById('navLinks');
+ham.addEventListener('click', () => { ham.classList.toggle('open'); nl.classList.toggle('open'); });
+nl.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { ham.classList.remove('open'); nl.classList.remove('open'); }));
+
+// USER MENU
+window.toggleUserMenu = () => document.getElementById('userMenu').classList.toggle('open');
+document.addEventListener('click', e => {
+  if (!e.target.closest('#userMenu')) document.getElementById('userMenu').classList.remove('open');
+});
+
+// AUTH MODAL
+window.openModal = (tab) => {
+  document.getElementById('authModal').classList.add('open');
+  if (tab) switchTab(tab);
+};
+window.closeModal = () => document.getElementById('authModal').classList.remove('open');
+document.getElementById('authModal').addEventListener('click', e => { if(e.target===document.getElementById('authModal')) closeModal(); });
+
+window.switchTab = (tab) => {
+  document.querySelectorAll('.modal-tab').forEach((t,i) => t.classList.toggle('active', ['login','register','forgot'][i]===tab));
+  document.querySelectorAll('.modal-panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('panel'+tab.charAt(0).toUpperCase()+tab.slice(1)).classList.add('active');
+};
+
+// CHAT FAB
+document.getElementById('chatFab').addEventListener('click', () => {
+  const w = document.getElementById('chatWindow');
+  w.classList.toggle('open');
+  document.querySelector('.chat-badge').style.display = 'none';
+  if (w.classList.contains('open')) {
+    const msgs = document.getElementById('chatMsgs');
+    msgs.scrollTop = msgs.scrollHeight;
+  }
+});
+document.getElementById('chatClose').addEventListener('click', () => document.getElementById('chatWindow').classList.remove('open'));
+
+// MARQUEE
+const items = ['Web Development','UI / UX Design','Graphic Design','Firebase Apps','SEO & Deployment','Resume Design','Logo Design','PHP Development','Landing Pages','Brand Identity'];
+const mi = document.getElementById('marqueeInner');
+[...items,...items].forEach(it => {
+  const s = document.createElement('span');
+  s.className = 'marquee-item';
+  s.innerHTML = `<i class="fas fa-circle"></i> ${it}`;
+  mi.appendChild(s);
+});
+
+// TYPING
+const roles = ['Frontend Developer','Web Designer','Graphic Designer','Freelancer','Web Creator'];
+let ri=0,ci=0,typ=true;
+const tel = document.getElementById('typedText');
+function loop(){
+  if(typ){ if(ci<roles[ri].length){tel.textContent+=roles[ri][ci++];setTimeout(loop,80)}else{typ=false;setTimeout(loop,2000)} }
+  else{ if(ci>0){tel.textContent=roles[ri].substring(0,--ci);setTimeout(loop,45)}else{typ=true;ri=(ri+1)%roles.length;setTimeout(loop,400)} }
+}
+setTimeout(loop,2500);
+
+// REVEAL
+document.querySelectorAll('.rv,.rv-l,.rv-r').forEach(el => {
+  new IntersectionObserver(entries => entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('vis'); }), {threshold:0.08}).observe(el);
+});
+
+// SKILLS
+const sk = document.getElementById('skills');
+if(sk) new IntersectionObserver(entries => entries.forEach(e => { if(e.isIntersecting) e.target.querySelectorAll('.skill-fill').forEach(b => b.style.width=b.dataset.w+'%'); }), {threshold:0.25}).observe(sk);
+
+// PORTFOLIO FILTER
+document.querySelectorAll('.flt-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.flt-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const f = btn.dataset.filter;
+    document.querySelectorAll('.proj-card').forEach(c => { c.style.display = (f==='all'||f===c.dataset.category) ? 'block' : 'none'; });
+  });
+});
+
+// CV BUTTON
+document.getElementById('cvBtn').addEventListener('click', e => { e.preventDefault(); toast('📄 CV download coming soon!'); });
+
+// TOAST
+window.toast = function(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3000);
+};
+</script>
+</body>
+</html>

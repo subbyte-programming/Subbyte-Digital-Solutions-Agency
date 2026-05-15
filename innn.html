@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<meta name="description" content="Muhammad Subhan — Frontend Developer, Web Designer & Graphic Designer"/>
+<title>Subbyte | Muhammad Subhan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Barlow:wght@300;400;500;600;700&family=Barlow+Condensed:wght@600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<style>
+:root{
+  --red:#C8102E;
+  --red2:#a00d24;
+  --red-light:#fdf0f2;
+  --black:#0a0a0a;
+  --black2:#111111;
+  --black3:#1a1a1a;
+  --white:#ffffff;
+  --off:#f7f5f0;
+  --off2:#ede9e0;
+  --gold:#b8953f;
+  --text:#1a1a1a;
+  --muted:#666;
+  --light:#999;
+  --border:#e0ddd6;
+  --font-display:'Playfair Display',serif;
+  --font-cond:'Barlow Condensed',sans-serif;
+  --font-body:'Barlow',sans-serif;
+  --font-mono:'JetBrains Mono',monospace;
+  --r:0px;
+  --transition:0.4s cubic-bezier(0.4,0,0.2,1);
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:var(--font-body);background:var(--white);color:var(--text);overflow-x:hidden;line-height:1.6}
+::selection{background:var(--red);color:#fff}
+a{text-decoration:none;color:inherit}
+img{max-width:100%;display:block}
+ul{list-style:none}
+
+/* SCROLL PROGRESS */
+#sp{position:fixed;top:0;left:0;height:2px;width:0%;background:var(--red);z-index:9999;transition:width 0.1s}
+
+/* LOADER */
+#loader{position:fixed;inset:0;background:var(--black);z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2rem;transition:opacity 0.8s,visibility 0.8s}
+#loader.out{opacity:0;visibility:hidden}
+.ld-logo{font-family:var(--font-cond);font-size:3rem;font-weight:900;letter-spacing:0.2em;color:var(--white);text-transform:uppercase}
+.ld-logo span{color:var(--red)}
+.ld-bar{width:160px;height:1px;background:rgba(255,255,255,0.15);overflow:hidden}
+.ld-fill{height:100%;background:var(--red);animation:ldFill 1.8s ease forwards}
+@keyframes ldFill{from{width:0}to{width:100%}}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;background:var(--white);border-bottom:1px solid var(--border);transition:box-shadow 0.3s}
+nav.scrolled{box-shadow:0 2px 20px rgba(0,0,0,0.08)}
+.nav-inner{max-width:1400px;margin:0 auto;padding:0 2rem;display:flex;align-items:center;justify-content:space-between;height:68px}
+.nav-logo{font-family:var(--font-cond);font-size:1.6rem;font-weight:900;letter-spacing:0.15em;text-transform:uppercase;color:var(--black)}
+.nav-logo span{color:var(--red)}
+.nav-links{display:flex;gap:2.5rem}
+.nav-links a{font-family:var(--font-cond);font-size:0.85rem;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);transition:color 0.25s;position:relative}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:1px;background:var(--red);transition:width 0.3s}
+.nav-links a:hover,.nav-links a.active{color:var(--red)}
+.nav-links a:hover::after,.nav-links a.active::after{width:100%}
+.nav-right{display:flex;align-items:center;gap:1rem}
+.nav-cta{font-family:var(--font-cond);font-size:0.8rem;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;padding:0.6rem 1.4rem;background:var(--red);color:#fff;border:none;cursor:pointer;transition:background 0.25s}
+.nav-cta:hover{background:var(--red2)}
+.ham{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px}
+.ham span{width:22px;height:1.5px;background:var(--black);transition:var(--transition)}
+.ham.open span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
+.ham.open span:nth-child(2){opacity:0}
+.ham.open span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
+@media(max-width:900px){
+  .nav-links{display:none;flex-direction:column;position:fixed;top:68px;left:0;right:0;background:var(--white);padding:2rem;border-bottom:1px solid var(--border);gap:1.5rem}
+  .nav-links.open{display:flex}
+  .ham{display:flex}
+}
+
+/* CONTAINERS */
+.wrap{max-width:1400px;margin:0 auto;padding:0 2rem}
+.wrap-narrow{max-width:1100px;margin:0 auto;padding:0 2rem}
+.section-pad{padding:100px 0}
+
+/* MARQUEE STRIP */
+.marquee-strip{background:var(--red);color:#fff;padding:0.6rem 0;overflow:hidden}
+.marquee-inner{display:flex;gap:3rem;animation:marquee 30s linear infinite;white-space:nowrap}
+.marquee-item{font-family:var(--font-cond);font-size:0.85rem;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;display:flex;align-items:center;gap:1rem;flex-shrink:0}
+.marquee-item i{font-size:0.6rem;opacity:0.7}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* HERO */
+#hero{min-height:100vh;background:var(--black);color:#fff;display:grid;grid-template-columns:1fr 1fr;position:relative;overflow:hidden}
+.hero-left{display:flex;flex-direction:column;justify-content:flex-end;padding:120px 3rem 80px 4rem;position:relative;z-index:2}
+.hero-eyebrow{font-family:var(--font-mono);font-size:0.75rem;color:var(--red);letter-spacing:0.25em;text-transform:uppercase;margin-bottom:1.5rem;display:flex;align-items:center;gap:0.8rem}
+.hero-eyebrow::before{content:'';width:30px;height:1px;background:var(--red)}
+.hero-h1{font-family:var(--font-cond);font-size:clamp(4rem,7vw,7.5rem);font-weight:900;line-height:0.95;letter-spacing:-0.01em;text-transform:uppercase;margin-bottom:1.5rem}
+.hero-h1 em{display:block;font-style:italic;font-family:var(--font-display);font-size:0.6em;font-weight:700;color:rgba(255,255,255,0.6);line-height:1.2;text-transform:none}
+.hero-sub{font-size:1rem;color:rgba(255,255,255,0.5);max-width:420px;line-height:1.8;margin-bottom:3rem;font-weight:300}
+.hero-btns{display:flex;flex-wrap:wrap;gap:1rem;margin-bottom:3rem}
+.btn-hero-primary{font-family:var(--font-cond);font-size:0.8rem;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;padding:1rem 2.5rem;background:var(--red);color:#fff;border:none;cursor:pointer;transition:background 0.25s,transform 0.25s}
+.btn-hero-primary:hover{background:var(--red2);transform:translateY(-2px)}
+.btn-hero-sec{font-family:var(--font-cond);font-size:0.8rem;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;padding:1rem 2.5rem;background:transparent;color:#fff;border:1px solid rgba(255,255,255,0.3);cursor:pointer;transition:border-color 0.25s,color 0.25s}
+.btn-hero-sec:hover{border-color:#fff}
+.hero-stats{display:flex;gap:3rem}
+.hero-stat-num{font-family:var(--font-cond);font-size:2.5rem;font-weight:900;color:#fff;line-height:1}
+.hero-stat-lbl{font-size:0.75rem;color:rgba(255,255,255,0.4);text-transform:uppercase;letter-spacing:0.1em;margin-top:3px}
+.hero-right{position:relative;overflow:hidden}
+.hero-img-box{width:100%;height:100%;background:var(--black3);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.hero-big-letter{font-family:var(--font-cond);font-size:40vw;font-weight:900;color:rgba(255,255,255,0.04);line-height:1;position:absolute;right:-5%;bottom:-10%;user-select:none}
+.hero-avatar-box{width:380px;height:380px;background:linear-gradient(160deg,#1f1f1f,#0f0f0f);border:1px solid rgba(255,255,255,0.08);display:flex;align-items:center;justify-content:center;position:relative;z-index:2}
+.hero-initials{font-family:var(--font-cond);font-size:8rem;font-weight:900;color:var(--red);letter-spacing:-0.05em}
+.hero-badge-red{position:absolute;bottom:2.5rem;left:2.5rem;background:var(--red);color:#fff;padding:0.8rem 1.2rem;z-index:3}
+.hero-badge-red .b-num{font-family:var(--font-cond);font-size:2rem;font-weight:900;line-height:1}
+.hero-badge-red .b-lbl{font-size:0.7rem;opacity:0.8;text-transform:uppercase;letter-spacing:0.1em}
+.hero-scroll{position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:0.5rem;color:rgba(255,255,255,0.3);font-family:var(--font-mono);font-size:0.65rem;letter-spacing:0.15em;text-transform:uppercase;z-index:10}
+.scroll-line{width:1px;height:50px;background:linear-gradient(to bottom,rgba(255,255,255,0.3),transparent)}
+@media(max-width:900px){
+  #hero{grid-template-columns:1fr}
+  .hero-left{padding:120px 2rem 60px}
+  .hero-right{min-height:50vh}
+  .hero-avatar-box{width:220px;height:220px}
+  .hero-initials{font-size:4.5rem}
+}
+
+/* ABOUT */
+#about{background:var(--off)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+.about-img-side{position:relative}
+.about-img-main{aspect-ratio:3/4;background:var(--black);display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
+.about-img-main::after{content:'';position:absolute;inset:0;border:1px solid rgba(255,255,255,0.06)}
+.about-img-letters{font-family:var(--font-cond);font-size:10rem;font-weight:900;color:var(--red);letter-spacing:-0.05em}
+.about-tag-box{position:absolute;bottom:-2rem;right:-2rem;background:var(--red);color:#fff;padding:1.5rem 2rem}
+.about-tag-box .num{font-family:var(--font-cond);font-size:3rem;font-weight:900;line-height:1}
+.about-tag-box .lbl{font-size:0.75rem;text-transform:uppercase;letter-spacing:0.1em;opacity:0.85;margin-top:2px}
+.about-text{}
+.sec-label{font-family:var(--font-mono);font-size:0.72rem;color:var(--red);letter-spacing:0.25em;text-transform:uppercase;margin-bottom:1.2rem;display:flex;align-items:center;gap:0.7rem}
+.sec-label::before{content:'';width:20px;height:1px;background:var(--red)}
+.sec-h2{font-family:var(--font-cond);font-size:clamp(2.2rem,4vw,3.5rem);font-weight:900;text-transform:uppercase;line-height:1.05;letter-spacing:-0.01em;margin-bottom:1.5rem}
+.sec-h2 em{font-style:italic;font-family:var(--font-display);font-size:0.75em;font-weight:700;text-transform:none;display:block;color:var(--muted)}
+.about-story{color:var(--muted);line-height:1.9;margin-bottom:2rem}
+.about-story p{margin-bottom:1rem}
+.about-story strong{color:var(--text);font-weight:600}
+.pill-row{display:flex;flex-wrap:wrap;gap:0.5rem;margin-bottom:2rem}
+.pill{font-family:var(--font-mono);font-size:0.72rem;padding:0.35rem 0.9rem;border:1px solid var(--border);color:var(--muted);letter-spacing:0.05em}
+.about-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--border);margin-bottom:2.5rem}
+.astat{padding:1.2rem;border-right:1px solid var(--border);text-align:center}
+.astat:last-child{border-right:none}
+.astat-num{font-family:var(--font-cond);font-size:2rem;font-weight:900;color:var(--red);line-height:1}
+.astat-lbl{font-size:0.7rem;color:var(--light);text-transform:uppercase;letter-spacing:0.1em;margin-top:3px}
+.btn-red{font-family:var(--font-cond);font-size:0.8rem;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;padding:0.9rem 2.2rem;background:var(--red);color:#fff;border:none;cursor:pointer;display:inline-flex;align-items:center;gap:0.6rem;transition:background 0.25s,transform 0.25s}
+.btn-red:hover{background:var(--red2);transform:translateY(-2px)}
+.btn-outline{font-family:var(--font-cond);font-size:0.8rem;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;padding:0.9rem 2.2rem;background:transparent;color:var(--text);border:1px solid var(--text);cursor:pointer;display:inline-flex;align-items:center;gap:0.6rem;transition:all 0.25s}
+.btn-outline:hover{background:var(--text);color:#fff}
+@media(max-width:900px){.about-grid{grid-template-columns:1fr;gap:3rem}.about-tag-box{right:0;bottom:-1.5rem}.about-stats{grid-template-columns:repeat(2,1fr)}.astat:nth-child(2){border-right:none}.astat:nth-child(3){border-right:1px solid var(--border);border-top:1px solid var(--border)}.astat:nth-child(4){border-top:1px solid var(--border)}}
+
+/* SERVICES */
+#services{background:var(--white)}
+.services-top{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:4rem;gap:2rem;flex-wrap:wrap}
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--border)}
+.svc-card{padding:2.5rem 2rem;border-right:1px solid var(--border);border-bottom:1px solid var(--border);position:relative;overflow:hidden;transition:background 0.3s}
+.svc-card:nth-child(3n){border-right:none}
+.svc-card:nth-last-child(-n+3){border-bottom:none}
+.svc-card::before{content:'';position:absolute;top:0;left:0;right:0;height:0;background:var(--red);transition:height 0.4s}
+.svc-card:hover::before{height:3px}
+.svc-card:hover{background:var(--off)}
+.svc-num{font-family:var(--font-cond);font-size:4rem;font-weight:900;color:rgba(0,0,0,0.06);line-height:1;margin-bottom:0.5rem;transition:color 0.3s}
+.svc-card:hover .svc-num{color:rgba(200,16,46,0.1)}
+.svc-icon{width:48px;height:48px;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.1rem;margin-bottom:1.2rem}
+.svc-title{font-family:var(--font-cond);font-size:1.3rem;font-weight:800;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:0.8rem}
+.svc-desc{font-size:0.88rem;color:var(--muted);line-height:1.7;margin-bottom:1.5rem}
+.svc-list li{font-size:0.82rem;color:var(--muted);padding:0.25rem 0;display:flex;align-items:center;gap:0.5rem}
+.svc-list li::before{content:'';width:4px;height:4px;background:var(--red);flex-shrink:0}
+.svc-link{display:inline-flex;align-items:center;gap:0.4rem;font-family:var(--font-cond);font-size:0.78rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--red);margin-top:1.5rem;transition:gap 0.25s}
+.svc-link:hover{gap:0.8rem}
+@media(max-width:900px){.services-grid{grid-template-columns:repeat(2,1fr)}.svc-card:nth-child(3n){border-right:1px solid var(--border)}.svc-card:nth-child(2n){border-right:none}}
+@media(max-width:600px){.services-grid{grid-template-columns:1fr}.svc-card{border-right:none}}
+
+/* SKILLS */
+#skills{background:var(--black);color:#fff}
+.skills-layout{display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:start}
+.skills-intro .sec-label{color:var(--red)}
+.skills-intro .sec-label::before{background:var(--red)}
+.skills-intro .sec-h2{color:#fff}
+.skills-intro .sec-h2 em{color:rgba(255,255,255,0.4)}
+.skill-item{margin-bottom:1.8rem}
+.skill-hd{display:flex;justify-content:space-between;margin-bottom:0.6rem}
+.skill-name{font-family:var(--font-cond);font-size:0.85rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:rgba(255,255,255,0.8);display:flex;align-items:center;gap:0.5rem}
+.skill-name i{color:var(--red);font-size:0.9rem}
+.skill-pct{font-family:var(--font-mono);font-size:0.78rem;color:var(--red)}
+.skill-track{height:1px;background:rgba(255,255,255,0.1);position:relative;overflow:visible}
+.skill-fill{height:1px;background:var(--red);width:0%;transition:width 1.4s cubic-bezier(0.4,0,0.2,1);position:relative}
+.skill-fill::after{content:'';position:absolute;right:-4px;top:-3px;width:7px;height:7px;background:var(--red);border-radius:50%}
+.tools-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.tool-box{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);padding:1.2rem}
+.tool-box-title{font-family:var(--font-cond);font-size:0.75rem;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;color:rgba(255,255,255,0.4);margin-bottom:1rem}
+.tool-chips{display:flex;flex-wrap:wrap;gap:0.4rem}
+.tchip{font-family:var(--font-mono);font-size:0.7rem;padding:0.3rem 0.7rem;border:1px solid rgba(255,255,255,0.1);color:rgba(255,255,255,0.5);transition:all 0.25s;cursor:default}
+.tchip:hover{border-color:var(--red);color:#fff}
+@media(max-width:900px){.skills-layout{grid-template-columns:1fr;gap:3rem}.tools-grid{grid-template-columns:1fr 1fr}}
+
+/* PORTFOLIO */
+#portfolio{background:var(--off)}
+.port-top{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:2rem;flex-wrap:wrap;gap:1.5rem}
+.port-filters{display:flex;gap:0;border:1px solid var(--border);margin-bottom:3rem;flex-wrap:wrap}
+.flt-btn{font-family:var(--font-cond);font-size:0.75rem;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;padding:0.6rem 1.3rem;background:transparent;color:var(--muted);border:none;border-right:1px solid var(--border);cursor:pointer;transition:all 0.25s}
+.flt-btn:last-child{border-right:none}
+.flt-btn.active,.flt-btn:hover{background:var(--red);color:#fff}
+.port-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--border)}
+.proj-card{border-right:1px solid var(--border);border-bottom:1px solid var(--border);overflow:hidden;cursor:pointer;position:relative;background:var(--white)}
+.proj-card:nth-child(3n){border-right:none}
+.proj-thumb{aspect-ratio:4/3;position:relative;overflow:hidden;background:var(--black)}
+.proj-thumb-inner{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:4rem;transition:transform 0.6s cubic-bezier(0.4,0,0.2,1)}
+.proj-card:hover .proj-thumb-inner{transform:scale(1.08)}
+.proj-overlay{position:absolute;inset:0;background:rgba(200,16,46,0.9);display:flex;align-items:center;justify-content:center;gap:1rem;opacity:0;transition:opacity 0.3s}
+.proj-card:hover .proj-overlay{opacity:1}
+.ov-btn{font-family:var(--font-cond);font-size:0.72rem;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;padding:0.6rem 1.2rem;background:#fff;color:var(--red);border:none;cursor:pointer;transition:background 0.2s;display:flex;align-items:center;gap:0.4rem}
+.ov-btn:hover{background:var(--off)}
+.proj-info{padding:1.5rem}
+.proj-cats{display:flex;gap:0.4rem;margin-bottom:0.7rem;flex-wrap:wrap}
+.proj-cat{font-family:var(--font-mono);font-size:0.65rem;padding:0.2rem 0.5rem;border:1px solid var(--border);color:var(--light)}
+.proj-title{font-family:var(--font-cond);font-size:1rem;font-weight:800;text-transform:uppercase;letter-spacing:0.03em;margin-bottom:0.3rem}
+.proj-desc{font-size:0.82rem;color:var(--muted)}
+@media(max-width:900px){.port-grid{grid-template-columns:repeat(2,1fr)}.proj-card:nth-child(3n){border-right:1px solid var(--border)}.proj-card:nth-child(2n){border-right:none}}
+@media(max-width:600px){.port-grid{grid-template-columns:1fr}.proj-card{border-right:none}}
+
+/* TESTIMONIALS */
+#testimonials{background:var(--white)}
+.testi-top{text-align:center;margin-bottom:4rem}
+.testi-top .sec-label{justify-content:center}
+.testi-top .sec-label::before{display:none}
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--border)}
+.testi-card{padding:2.5rem 2rem;border-right:1px solid var(--border);position:relative}
+.testi-card:last-child{border-right:none}
+.testi-stars{color:var(--red);font-size:0.85rem;margin-bottom:1rem;letter-spacing:0.1em}
+.testi-q{font-family:var(--font-display);font-size:5rem;color:var(--red);opacity:0.15;line-height:0.7;margin-bottom:0.5rem}
+.testi-text{font-size:0.9rem;color:var(--muted);line-height:1.8;font-style:italic;margin-bottom:1.5rem}
+.testi-author{display:flex;align-items:center;gap:0.8rem}
+.testi-av{width:44px;height:44px;background:var(--black);color:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--font-cond);font-size:1rem;font-weight:700}
+.testi-name{font-family:var(--font-cond);font-size:0.9rem;font-weight:700;text-transform:uppercase;letter-spacing:0.05em}
+.testi-role{font-size:0.72rem;color:var(--light)}
+@media(max-width:900px){.testi-grid{grid-template-columns:1fr}.testi-card{border-right:none;border-bottom:1px solid var(--border)}.testi-card:last-child{border-bottom:none}}
+
+/* WHY */
+#why{background:var(--black);color:#fff;position:relative;overflow:hidden}
+.why-bg-text{position:absolute;font-family:var(--font-cond);font-size:20rem;font-weight:900;color:rgba(255,255,255,0.02);top:50%;left:50%;transform:translate(-50%,-50%);user-select:none;letter-spacing:-0.05em;white-space:nowrap}
+.why-top{text-align:center;margin-bottom:4rem;position:relative}
+.why-top .sec-label{justify-content:center;color:var(--red)}
+.why-top .sec-label::before{display:none}
+.why-top .sec-h2{color:#fff}
+.why-top .sec-h2 em{color:rgba(255,255,255,0.3)}
+.why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid rgba(255,255,255,0.08);position:relative}
+.why-card{padding:2rem 1.5rem;border-right:1px solid rgba(255,255,255,0.06);text-align:center;transition:background 0.3s}
+.why-card:nth-child(4n){border-right:none}
+.why-card:nth-child(n+5){border-top:1px solid rgba(255,255,255,0.06)}
+.why-card:hover{background:rgba(200,16,46,0.08)}
+.why-icon{width:52px;height:52px;border:1px solid rgba(200,16,46,0.4);display:flex;align-items:center;justify-content:center;font-size:1.2rem;color:var(--red);margin:0 auto 1rem}
+.why-title{font-family:var(--font-cond);font-size:0.95rem;font-weight:800;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:0.5rem;color:#fff}
+.why-desc{font-size:0.82rem;color:rgba(255,255,255,0.4);line-height:1.6}
+@media(max-width:900px){.why-grid{grid-template-columns:repeat(2,1fr)}.why-card:nth-child(4n){border-right:1px solid rgba(255,255,255,0.06)}.why-card:nth-child(2n){border-right:none}.why-card:nth-child(n+3){border-top:1px solid rgba(255,255,255,0.06)}}
+@media(max-width:600px){.why-grid{grid-template-columns:1fr}.why-card{border-right:none}}
+
+/* STATS BANNER */
+#stats{background:var(--red);color:#fff}
+.stats-inner{display:grid;grid-template-columns:repeat(4,1fr);gap:0;padding:4rem 0}
+.stat-box{text-align:center;border-right:1px solid rgba(255,255,255,0.2);padding:1rem}
+.stat-box:last-child{border-right:none}
+.stat-n{font-family:var(--font-cond);font-size:4rem;font-weight:900;line-height:1;margin-bottom:0.3rem}
+.stat-l{font-size:0.8rem;text-transform:uppercase;letter-spacing:0.15em;opacity:0.75}
+@media(max-width:768px){.stats-inner{grid-template-columns:repeat(2,1fr)}.stat-box:nth-child(2){border-right:none}.stat-box:nth-child(n+3){border-top:1px solid rgba(255,255,255,0.2)}}
+
+/* CONTACT */
+#contact{background:var(--off)}
+.contact-grid{display:grid;grid-template-columns:1fr 1.5fr;gap:5rem;align-items:start}
+.contact-info-side .sec-h2{margin-bottom:1rem}
+.contact-info-side p{color:var(--muted);line-height:1.8;margin-bottom:2rem;font-size:0.95rem}
+.c-items{display:flex;flex-direction:column;gap:0;border:1px solid var(--border)}
+.c-item{display:flex;align-items:center;gap:1rem;padding:1rem 1.2rem;border-bottom:1px solid var(--border);transition:background 0.25s}
+.c-item:last-child{border-bottom:none}
+.c-item:hover{background:var(--white)}
+.c-icon{width:38px;height:38px;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;font-size:0.9rem;flex-shrink:0}
+.c-lbl{font-size:0.72rem;color:var(--light);text-transform:uppercase;letter-spacing:0.1em}
+.c-val{font-family:var(--font-cond);font-size:0.9rem;font-weight:700}
+.c-socials{display:flex;gap:0;border:1px solid var(--border);margin-top:2rem}
+.c-social-btn{width:44px;height:44px;border-right:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:0.95rem;color:var(--muted);transition:all 0.25s;cursor:pointer}
+.c-social-btn:last-child{border-right:none}
+.c-social-btn:hover{background:var(--red);color:#fff;border-color:var(--red)}
+.contact-form-box{background:var(--white);border:1px solid var(--border);padding:2.5rem}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.fg{margin-bottom:1.2rem}
+.fg label{display:block;font-family:var(--font-cond);font-size:0.72rem;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted);margin-bottom:0.5rem}
+.fg input,.fg select,.fg textarea{width:100%;padding:0.8rem 1rem;background:var(--off);border:1px solid var(--border);color:var(--text);font-family:var(--font-body);font-size:0.9rem;transition:border-color 0.25s;outline:none;resize:none;border-radius:0}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--red)}
+.fg textarea{min-height:110px}
+.fg select{cursor:pointer}
+.btn-full{width:100%;padding:1rem;background:var(--red);color:#fff;border:none;font-family:var(--font-cond);font-size:0.85rem;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:0.6rem;transition:background 0.25s}
+.btn-full:hover{background:var(--red2)}
+.form-note{text-align:center;margin-top:1rem;font-size:0.75rem;color:var(--light)}
+@media(max-width:900px){.contact-grid{grid-template-columns:1fr;gap:3rem}.form-row{grid-template-columns:1fr}}
+
+/* FOOTER */
+footer{background:var(--black);color:rgba(255,255,255,0.6)}
+.footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;padding:5rem 0 3rem;border-bottom:1px solid rgba(255,255,255,0.08)}
+.footer-brand .fl-logo{font-family:var(--font-cond);font-size:1.8rem;font-weight:900;letter-spacing:0.12em;text-transform:uppercase;color:#fff;margin-bottom:1rem}
+.footer-brand .fl-logo span{color:var(--red)}
+.footer-brand p{font-size:0.85rem;line-height:1.8;max-width:280px}
+.footer-brand .fl-socials{display:flex;gap:0;margin-top:1.5rem;border:1px solid rgba(255,255,255,0.1)}
+.fl-social{width:40px;height:40px;border-right:1px solid rgba(255,255,255,0.1);display:flex;align-items:center;justify-content:center;font-size:0.85rem;cursor:pointer;transition:all 0.25s}
+.fl-social:last-child{border-right:none}
+.fl-social:hover{background:var(--red);color:#fff}
+.footer-col h4{font-family:var(--font-cond);font-size:0.8rem;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:#fff;margin-bottom:1.2rem}
+.footer-col ul{display:flex;flex-direction:column;gap:0.7rem}
+.footer-col ul a{font-size:0.84rem;transition:color 0.25s}
+.footer-col ul a:hover{color:#fff}
+.footer-bottom{display:flex;justify-content:space-between;align-items:center;padding:1.5rem 0;flex-wrap:wrap;gap:1rem;font-size:0.78rem}
+.footer-bottom span{color:var(--red)}
+@media(max-width:900px){.footer-top{grid-template-columns:1fr 1fr;gap:2rem}}
+@media(max-width:600px){.footer-top{grid-template-columns:1fr}}
+
+/* WA FAB */
+.wa-fab{position:fixed;bottom:2rem;right:2rem;width:54px;height:54px;background:#25D366;color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.4rem;box-shadow:0 8px 24px rgba(37,211,102,0.4);z-index:900;transition:transform 0.3s,box-shadow 0.3s;cursor:pointer}
+.wa-fab:hover{transform:scale(1.1);box-shadow:0 12px 32px rgba(37,211,102,0.5)}
+
+/* TOAST */
+#toast{position:fixed;bottom:2rem;left:50%;transform:translateX(-50%) translateY(100px);background:var(--black);color:#fff;padding:0.8rem 2rem;font-family:var(--font-cond);font-size:0.85rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;z-index:9999;opacity:0;transition:transform 0.4s,opacity 0.4s;border-left:3px solid var(--red)}
+#toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+
+/* REVEAL */
+.rv{opacity:0;transform:translateY(30px);transition:opacity 0.7s ease,transform 0.7s ease}
+.rv.vis{opacity:1;transform:translateY(0)}
+.rv-l{opacity:0;transform:translateX(-30px);transition:opacity 0.7s ease,transform 0.7s ease}
+.rv-l.vis{opacity:1;transform:translateX(0)}
+.rv-r{opacity:0;transform:translateX(30px);transition:opacity 0.7s ease,transform 0.7s ease}
+.rv-r.vis{opacity:1;transform:translateX(0)}
+.d1{transition-delay:0.1s}.d2{transition-delay:0.2s}.d3{transition-delay:0.3s}.d4{transition-delay:0.4s}.d5{transition-delay:0.5s}
+
+/* TYPED */
+#typedText{color:var(--red)}
+.tcursor{display:inline-block;width:2px;height:1em;background:#fff;animation:blink 0.8s infinite;vertical-align:middle;margin-left:2px}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+</style>
+</head>
+<body>
+
+<div id="sp"></div>
+
+<div id="loader">
+  <div class="ld-logo">Sub<span>byte</span></div>
+  <div class="ld-bar"><div class="ld-fill"></div></div>
+</div>
+
+<a href="https://wa.me/923XXXXXXXXX" target="_blank" class="wa-fab" title="Chat on WhatsApp"><i class="fab fa-whatsapp"></i></a>
+<div id="toast"></div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <div class="nav-logo">Sub<span>byte</span></div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#hero" class="active">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#portfolio">Work</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-right">
+      <a href="#contact" class="nav-cta">Hire Me</a>
+      <div class="ham" id="ham"><span></span><span></span><span></span></div>
+    </div>
+  </div>
+</nav>
+
+<!-- MARQUEE -->
+<div class="marquee-strip" style="margin-top:68px">
+  <div class="marquee-inner">
+    <span class="marquee-item"><i class="fas fa-circle"></i> Web Development</span>
+    <span class="marquee-item"><i class="fas fa-circle"></i> UI / UX Design</span>
+    <span class="marquee-item"><i class="fas fa-circle"></i> Graphic Design</span>
+    <span class="marquee-item"><i class="fas fa-circle"></i> Firebase Apps</span>
+    <span class="marquee-item"><i class="fas fa-circle"></i> SEO & Deployment</span>
+    <span class="marquee-item"><i class="fas fa-circle"></i> Resume Design</span>
+    <span class="marquee-item"><i class="fas fa-circle"></i> Web Development</span>
+    <span class="marquee-item"><i class="fas fa-circle"></i> UI / UX Design</span>
+    <span class="marquee-item"><i class="fas fa-circle"></i> Graphic Design</span>
+    <span class="marquee-item"><i class="fas fa-circle"></i> Firebase Apps</span>
+    <span class="marquee-item"><i class="fas fa-circle"></i> SEO & Deployment</span>
+    <span class="marquee-item"><i class="fas fa-circle"></i> Resume Design</span>
+  </div>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow rv">Available for freelance work</div>
+    <h1 class="hero-h1 rv d1">
+      <em>Muhammad Subhan</em>
+      <span id="typedText">Frontend Dev</span><span class="tcursor"></span>
+    </h1>
+    <p class="hero-sub rv d2">Transforming ideas into powerful digital experiences — pixel-perfect, fast, and built to impress.</p>
+    <div class="hero-btns rv d3">
+      <a href="#contact" class="btn-hero-primary"><i class="fas fa-paper-plane"></i> Hire Me</a>
+      <a href="#portfolio" class="btn-hero-sec"><i class="fas fa-briefcase"></i> View Work</a>
+      <a href="#" id="cvBtn" class="btn-hero-sec"><i class="fas fa-download"></i> Download CV</a>
+    </div>
+    <div class="hero-stats rv d4">
+      <div><div class="hero-stat-num">4+</div><div class="hero-stat-lbl">Years Exp.</div></div>
+      <div><div class="hero-stat-num">100+</div><div class="hero-stat-lbl">Projects</div></div>
+      <div><div class="hero-stat-num">50+</div><div class="hero-stat-lbl">Clients</div></div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-img-box">
+      <div class="hero-big-letter">MS</div>
+      <div class="hero-avatar-box rv-r d2">
+        <span class="hero-initials">MS</span>
+      </div>
+      <div class="hero-badge-red">
+        <div class="b-num">100%</div>
+        <div class="b-lbl">Satisfaction</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span>scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="section-pad">
+  <div class="wrap">
+    <div class="about-grid">
+      <div class="about-img-side rv-l">
+        <div class="about-img-main">
+          <span class="about-img-letters">MS</span>
+        </div>
+        <div class="about-tag-box">
+          <div class="num">4+</div>
+          <div class="lbl">Years of Excellence</div>
+        </div>
+      </div>
+      <div class="about-text rv-r">
+        <div class="sec-label"><i class="fas fa-user"></i> About Me</div>
+        <h2 class="sec-h2">Building Digital<br><em>Experiences</em><br>with Precision</h2>
+        <div class="about-story">
+          <p>I'm <strong>Muhammad Subhan</strong>, a passionate Frontend Developer, Web Designer, and Graphic Designer based in Pakistan. I specialize in creating modern, responsive websites and beautiful digital experiences that leave a lasting impression.</p>
+          <p>From pixel-perfect UI designs to robust web applications with Firebase backends, I bring creative ideas to life. My work spans <strong>custom websites, landing pages, dashboards, logo design, and much more</strong>.</p>
+        </div>
+        <div class="pill-row">
+          <span class="pill">HTML5</span><span class="pill">CSS3</span><span class="pill">JavaScript</span><span class="pill">Bootstrap</span><span class="pill">Firebase</span><span class="pill">PHP</span><span class="pill">GitHub</span><span class="pill">Figma</span><span class="pill">Adobe PS</span>
+        </div>
+        <div class="about-stats rv d1">
+          <div class="astat"><div class="astat-num">4+</div><div class="astat-lbl">Years</div></div>
+          <div class="astat"><div class="astat-num">100+</div><div class="astat-lbl">Projects</div></div>
+          <div class="astat"><div class="astat-num">50+</div><div class="astat-lbl">Clients</div></div>
+          <div class="astat"><div class="astat-num">100%</div><div class="astat-lbl">Satisfaction</div></div>
+        </div>
+        <div style="display:flex;gap:1rem;flex-wrap:wrap">
+          <a href="#contact" class="btn-red"><i class="fas fa-handshake"></i> Work Together</a>
+          <a href="#portfolio" class="btn-outline"><i class="fas fa-eye"></i> View Portfolio</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" class="section-pad">
+  <div class="wrap">
+    <div class="services-top rv">
+      <div>
+        <div class="sec-label"><i class="fas fa-cogs"></i> What I Do</div>
+        <h2 class="sec-h2">Services <em>Tailored for You</em></h2>
+      </div>
+      <a href="#contact" class="btn-red">Get a Quote <i class="fas fa-arrow-right"></i></a>
+    </div>
+    <div class="services-grid">
+      <div class="svc-card rv d1">
+        <div class="svc-num">01</div>
+        <div class="svc-icon"><i class="fas fa-code"></i></div>
+        <div class="svc-title">Web Development</div>
+        <p class="svc-desc">Custom websites built from scratch — fast, responsive, and pixel-perfect across all devices.</p>
+        <ul class="svc-list">
+          <li>Custom Website Development</li>
+          <li>Landing Pages & Portfolio Sites</li>
+          <li>Firebase Integration</li>
+          <li>PHP & API Integration</li>
+          <li>Website Redesign</li>
+        </ul>
+        <a href="#contact" class="svc-link">Get Quote <i class="fas fa-arrow-right"></i></a>
+      </div>
+      <div class="svc-card rv d2">
+        <div class="svc-num">02</div>
+        <div class="svc-icon"><i class="fas fa-paint-brush"></i></div>
+        <div class="svc-title">Graphic Design</div>
+        <p class="svc-desc">Creative visual identity that makes your brand unforgettable and stand out from the crowd.</p>
+        <ul class="svc-list">
+          <li>Logo & Brand Identity</li>
+          <li>Banner & Poster Design</li>
+          <li>Thumbnail Design</li>
+          <li>Social Media Graphics</li>
+        </ul>
+        <a href="#contact" class="svc-link">View Samples <i class="fas fa-arrow-right"></i></a>
+      </div>
+      <div class="svc-card rv d3">
+        <div class="svc-num">03</div>
+        <div class="svc-icon"><i class="fas fa-file-alt"></i></div>
+        <div class="svc-title">Professional Services</div>
+        <p class="svc-desc">Stand out professionally with custom-crafted personal branding that gets you noticed.</p>
+        <ul class="svc-list">
+          <li>Resume / CV Design</li>
+          <li>Portfolio Design</li>
+          <li>LinkedIn Optimization</li>
+        </ul>
+        <a href="#contact" class="svc-link">Order Now <i class="fas fa-arrow-right"></i></a>
+      </div>
+      <div class="svc-card rv d1">
+        <div class="svc-num">04</div>
+        <div class="svc-icon"><i class="fas fa-rocket"></i></div>
+        <div class="svc-title">Deployment & DevOps</div>
+        <p class="svc-desc">Get your project live and performing at its absolute best with proper hosting setup.</p>
+        <ul class="svc-list">
+          <li>Vercel Deployment</li>
+          <li>GitHub Setup & Versioning</li>
+          <li>SEO Optimization</li>
+          <li>Performance & Security</li>
+        </ul>
+        <a href="#contact" class="svc-link">Learn More <i class="fas fa-arrow-right"></i></a>
+      </div>
+      <div class="svc-card rv d2">
+        <div class="svc-num">05</div>
+        <div class="svc-icon"><i class="fas fa-layer-group"></i></div>
+        <div class="svc-title">UI / UX Design</div>
+        <p class="svc-desc">Beautiful, intuitive interfaces that users love — from wireframe to final pixel-perfect design.</p>
+        <ul class="svc-list">
+          <li>Wireframing & Prototyping</li>
+          <li>Component Library Design</li>
+          <li>Responsive UI Systems</li>
+          <li>Figma to Code</li>
+        </ul>
+        <a href="#contact" class="svc-link">Let's Design <i class="fas fa-arrow-right"></i></a>
+      </div>
+      <div class="svc-card rv d3">
+        <div class="svc-num">06</div>
+        <div class="svc-icon"><i class="fas fa-briefcase"></i></div>
+        <div class="svc-title">Business Websites</div>
+        <p class="svc-desc">Professional websites for companies, startups, and local businesses that convert visitors.</p>
+        <ul class="svc-list">
+          <li>Multi-page Business Sites</li>
+          <li>Admin Dashboards</li>
+          <li>E-commerce Solutions</li>
+          <li>CMS Integration</li>
+        </ul>
+        <a href="#contact" class="svc-link">Start Project <i class="fas fa-arrow-right"></i></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="section-pad">
+  <div class="wrap">
+    <div class="skills-layout">
+      <div class="skills-intro rv-l">
+        <div class="sec-label"><i class="fas fa-chart-bar"></i> Technical Skills</div>
+        <h2 class="sec-h2">My <em>Skill Set</em></h2>
+        <p style="color:rgba(255,255,255,0.4);font-size:0.95rem;margin-bottom:2.5rem;line-height:1.8">Crafted through years of practice, real-world projects, and constant learning in the ever-evolving digital landscape.</p>
+        <div class="skill-item"><div class="skill-hd"><span class="skill-name"><i class="fab fa-html5"></i> HTML5</span><span class="skill-pct">95%</span></div><div class="skill-track"><div class="skill-fill" data-w="95"></div></div></div>
+        <div class="skill-item"><div class="skill-hd"><span class="skill-name"><i class="fab fa-css3-alt"></i> CSS3 & Animations</span><span class="skill-pct">92%</span></div><div class="skill-track"><div class="skill-fill" data-w="92"></div></div></div>
+        <div class="skill-item"><div class="skill-hd"><span class="skill-name"><i class="fab fa-js-square"></i> JavaScript</span><span class="skill-pct">85%</span></div><div class="skill-track"><div class="skill-fill" data-w="85"></div></div></div>
+        <div class="skill-item"><div class="skill-hd"><span class="skill-name"><i class="fab fa-bootstrap"></i> Bootstrap</span><span class="skill-pct">90%</span></div><div class="skill-track"><div class="skill-fill" data-w="90"></div></div></div>
+        <div class="skill-item"><div class="skill-hd"><span class="skill-name"><i class="fas fa-fire"></i> Firebase</span><span class="skill-pct">88%</span></div><div class="skill-track"><div class="skill-fill" data-w="88"></div></div></div>
+        <div class="skill-item"><div class="skill-hd"><span class="skill-name"><i class="fab fa-php"></i> PHP</span><span class="skill-pct">72%</span></div><div class="skill-track"><div class="skill-fill" data-w="72"></div></div></div>
+        <div class="skill-item"><div class="skill-hd"><span class="skill-name"><i class="fas fa-mobile-alt"></i> Responsive Design</span><span class="skill-pct">96%</span></div><div class="skill-track"><div class="skill-fill" data-w="96"></div></div></div>
+      </div>
+      <div class="rv-r d2">
+        <div class="tools-grid">
+          <div class="tool-box">
+            <div class="tool-box-title">Design Tools</div>
+            <div class="tool-chips">
+              <span class="tchip">Figma</span><span class="tchip">Photoshop</span><span class="tchip">Illustrator</span><span class="tchip">Canva Pro</span><span class="tchip">Adobe XD</span>
+            </div>
+          </div>
+          <div class="tool-box">
+            <div class="tool-box-title">Frameworks</div>
+            <div class="tool-chips">
+              <span class="tchip">Vanilla JS</span><span class="tchip">Bootstrap 5</span><span class="tchip">GSAP</span><span class="tchip">AOS</span><span class="tchip">Firebase SDK</span>
+            </div>
+          </div>
+          <div class="tool-box">
+            <div class="tool-box-title">Dev Tools</div>
+            <div class="tool-chips">
+              <span class="tchip">GitHub</span><span class="tchip">Vercel</span><span class="tchip">cPanel</span><span class="tchip">VS Code</span><span class="tchip">MySQL</span>
+            </div>
+          </div>
+          <div class="tool-box">
+            <div class="tool-box-title">Backend</div>
+            <div class="tool-chips">
+              <span class="tchip">Firebase Auth</span><span class="tchip">Firestore</span><span class="tchip">PHP MySQL</span><span class="tchip">REST APIs</span>
+            </div>
+          </div>
+        </div>
+        <div style="margin-top:2rem;padding:2rem;background:rgba(200,16,46,0.08);border:1px solid rgba(200,16,46,0.2)">
+          <div style="font-family:var(--font-cond);font-size:0.75rem;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:var(--red);margin-bottom:0.8rem">Currently Learning</div>
+          <div class="tool-chips">
+            <span class="tchip" style="border-color:rgba(200,16,46,0.4);color:rgba(255,100,100,0.8)">React.js</span>
+            <span class="tchip" style="border-color:rgba(200,16,46,0.4);color:rgba(255,100,100,0.8)">Next.js</span>
+            <span class="tchip" style="border-color:rgba(200,16,46,0.4);color:rgba(255,100,100,0.8)">TypeScript</span>
+            <span class="tchip" style="border-color:rgba(200,16,46,0.4);color:rgba(255,100,100,0.8)">Tailwind CSS</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="portfolio" class="section-pad">
+  <div class="wrap">
+    <div class="port-top rv">
+      <div>
+        <div class="sec-label"><i class="fas fa-briefcase"></i> My Work</div>
+        <h2 class="sec-h2">Featured <em>Projects</em></h2>
+      </div>
+      <a href="https://github.com/" target="_blank" class="btn-outline"><i class="fab fa-github"></i> View All on GitHub</a>
+    </div>
+    <div class="port-filters rv d1">
+      <button class="flt-btn active" data-filter="all">All</button>
+      <button class="flt-btn" data-filter="web">Web Dev</button>
+      <button class="flt-btn" data-filter="design">Design</button>
+      <button class="flt-btn" data-filter="firebase">Firebase</button>
+    </div>
+    <div class="port-grid">
+      <div class="proj-card rv d1" data-category="firebase">
+        <div class="proj-thumb">
+          <div class="proj-thumb-inner" style="background:linear-gradient(135deg,#0f172a,#1a1a3e)">🔥</div>
+          <div class="proj-overlay">
+            <a href="#" class="ov-btn"><i class="fas fa-external-link-alt"></i> Live</a>
+            <a href="https://github.com/" target="_blank" class="ov-btn"><i class="fab fa-github"></i> Code</a>
+          </div>
+        </div>
+        <div class="proj-info">
+          <div class="proj-cats"><span class="proj-cat">Firebase</span><span class="proj-cat">JavaScript</span></div>
+          <div class="proj-title">SubByte Hub — Subscription Tracker</div>
+          <p class="proj-desc">Full-stack Firebase app with real-time chat, auth, and subscription management.</p>
+        </div>
+      </div>
+      <div class="proj-card rv d2" data-category="web">
+        <div class="proj-thumb">
+          <div class="proj-thumb-inner" style="background:linear-gradient(135deg,#0f2744,#1a3a5f)">🛒</div>
+          <div class="proj-overlay">
+            <a href="#" class="ov-btn"><i class="fas fa-external-link-alt"></i> Live</a>
+            <a href="https://github.com/" target="_blank" class="ov-btn"><i class="fab fa-github"></i> Code</a>
+          </div>
+        </div>
+        <div class="proj-info">
+          <div class="proj-cats"><span class="proj-cat">HTML</span><span class="proj-cat">CSS</span><span class="proj-cat">Bootstrap</span></div>
+          <div class="proj-title">E-Commerce Storefront</div>
+          <p class="proj-desc">Modern e-commerce UI with product filters, cart system, and mobile-first layout.</p>
+        </div>
+      </div>
+      <div class="proj-card rv d3" data-category="web">
+        <div class="proj-thumb">
+          <div class="proj-thumb-inner" style="background:linear-gradient(135deg,#0a1628,#162640)">📊</div>
+          <div class="proj-overlay">
+            <a href="#" class="ov-btn"><i class="fas fa-external-link-alt"></i> Live</a>
+            <a href="https://github.com/" target="_blank" class="ov-btn"><i class="fab fa-github"></i> Code</a>
+          </div>
+        </div>
+        <div class="proj-info">
+          <div class="proj-cats"><span class="proj-cat">JavaScript</span><span class="proj-cat">Charts.js</span></div>
+          <div class="proj-title">Admin Analytics Dashboard</div>
+          <p class="proj-desc">Real-time admin panel with data visualization, user management, and dark theme.</p>
+        </div>
+      </div>
+      <div class="proj-card rv d1" data-category="design">
+        <div class="proj-thumb">
+          <div class="proj-thumb-inner" style="background:linear-gradient(135deg,#1a0f3a,#2d1a5f)">✍️</div>
+          <div class="proj-overlay">
+            <a href="#" class="ov-btn"><i class="fas fa-eye"></i> View</a>
+          </div>
+        </div>
+        <div class="proj-info">
+          <div class="proj-cats"><span class="proj-cat">Photoshop</span><span class="proj-cat">Illustrator</span></div>
+          <div class="proj-title">Brand Identity Package</div>
+          <p class="proj-desc">Complete branding: logo, color system, typography, and brand guidelines.</p>
+        </div>
+      </div>
+      <div class="proj-card rv d2" data-category="web">
+        <div class="proj-thumb">
+          <div class="proj-thumb-inner" style="background:linear-gradient(135deg,#0f172a,#183044)">🌐</div>
+          <div class="proj-overlay">
+            <a href="#" class="ov-btn"><i class="fas fa-external-link-alt"></i> Live</a>
+            <a href="https://github.com/" target="_blank" class="ov-btn"><i class="fab fa-github"></i> Code</a>
+          </div>
+        </div>
+        <div class="proj-info">
+          <div class="proj-cats"><span class="proj-cat">PHP</span><span class="proj-cat">MySQL</span><span class="proj-cat">Bootstrap</span></div>
+          <div class="proj-title">Business Website — ABS Corp</div>
+          <p class="proj-desc">Corporate multi-page site with PHP contact form, SEO optimization, and CMS.</p>
+        </div>
+      </div>
+      <div class="proj-card rv d3" data-category="design">
+        <div class="proj-thumb">
+          <div class="proj-thumb-inner" style="background:linear-gradient(135deg,#111827,#1e2d40)">📄</div>
+          <div class="proj-overlay">
+            <a href="#" class="ov-btn"><i class="fas fa-eye"></i> Preview</a>
+          </div>
+        </div>
+        <div class="proj-info">
+          <div class="proj-cats"><span class="proj-cat">Figma</span><span class="proj-cat">Canva</span></div>
+          <div class="proj-title">Professional Resume Designs</div>
+          <p class="proj-desc">Clean, ATS-friendly resume templates with modern typographic layouts.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials" class="section-pad">
+  <div class="wrap">
+    <div class="testi-top rv">
+      <div class="sec-label"><i class="fas fa-star"></i> Client Reviews</div>
+      <h2 class="sec-h2">What <em>Clients Say</em></h2>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card rv d1">
+        <div class="testi-stars">★★★★★</div>
+        <div class="testi-q">"</div>
+        <p class="testi-text">Subhan delivered exactly what I envisioned, and even improved on it. The website is fast, responsive, and the design is top-notch. I'll definitely work with him again.</p>
+        <div class="testi-author">
+          <div class="testi-av">AR</div>
+          <div><div class="testi-name">Ahmed Raza</div><div class="testi-role">Startup Founder, Karachi</div></div>
+        </div>
+      </div>
+      <div class="testi-card rv d2">
+        <div class="testi-stars">★★★★★</div>
+        <div class="testi-q">"</div>
+        <p class="testi-text">Amazing graphic work! He designed our complete brand identity from scratch — logo, banners, social templates. The quality was far beyond our expectations.</p>
+        <div class="testi-author">
+          <div class="testi-av" style="background:#b8953f">FM</div>
+          <div><div class="testi-name">Fatima Malik</div><div class="testi-role">Marketing Manager</div></div>
+        </div>
+      </div>
+      <div class="testi-card rv d3">
+        <div class="testi-stars">★★★★★</div>
+        <div class="testi-q">"</div>
+        <p class="testi-text">The Firebase app Subhan built for us is seamless. Real-time updates, clean UI, and the code is well-structured. Highly recommend for any web project.</p>
+        <div class="testi-author">
+          <div class="testi-av" style="background:#333">UT</div>
+          <div><div class="testi-name">Usman Tariq</div><div class="testi-role">Tech Lead, Remote Team</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section id="why" class="section-pad">
+  <div class="why-bg-text">SUBBYTE</div>
+  <div class="wrap">
+    <div class="why-top rv">
+      <div class="sec-label"><i class="fas fa-trophy"></i> Why Me</div>
+      <h2 class="sec-h2">Why <em>Choose Subbyte</em></h2>
+    </div>
+    <div class="why-grid">
+      <div class="why-card rv d1"><div class="why-icon"><i class="fas fa-bolt"></i></div><div class="why-title">Fast Delivery</div><p class="why-desc">Quick turnarounds without sacrificing quality. On-time, every time.</p></div>
+      <div class="why-card rv d2"><div class="why-icon"><i class="fas fa-mobile-alt"></i></div><div class="why-title">Responsive Design</div><p class="why-desc">Every project looks perfect on mobile, tablet, and desktop screens.</p></div>
+      <div class="why-card rv d3"><div class="why-icon"><i class="fas fa-code"></i></div><div class="why-title">Clean Code</div><p class="why-desc">Well-structured, commented, and maintainable code every single time.</p></div>
+      <div class="why-card rv d4"><div class="why-icon"><i class="fas fa-search"></i></div><div class="why-title">SEO Friendly</div><p class="why-desc">Built with SEO best practices so your site ranks and gets found.</p></div>
+      <div class="why-card rv d1"><div class="why-icon"><i class="fas fa-palette"></i></div><div class="why-title">Modern UI/UX</div><p class="why-desc">Cutting-edge design trends applied with purpose and precision.</p></div>
+      <div class="why-card rv d2"><div class="why-icon"><i class="fas fa-headset"></i></div><div class="why-title">24/7 Support</div><p class="why-desc">Available for questions, updates, and revisions anytime you need.</p></div>
+      <div class="why-card rv d3"><div class="why-icon"><i class="fas fa-lock"></i></div><div class="why-title">Secure & Private</div><p class="why-desc">Projects built with security best practices. Your data stays safe.</p></div>
+      <div class="why-card rv d4"><div class="why-icon"><i class="fas fa-star"></i></div><div class="why-title">Premium Quality</div><p class="why-desc">Every detail crafted to meet the highest professional standards.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section id="stats">
+  <div class="wrap-narrow">
+    <div class="stats-inner rv">
+      <div class="stat-box"><div class="stat-n">100+</div><div class="stat-l">Projects Completed</div></div>
+      <div class="stat-box"><div class="stat-n">50+</div><div class="stat-l">Happy Clients</div></div>
+      <div class="stat-box"><div class="stat-n">4+</div><div class="stat-l">Years Experience</div></div>
+      <div class="stat-box"><div class="stat-n">100%</div><div class="stat-l">Client Satisfaction</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="section-pad">
+  <div class="wrap">
+    <div style="text-align:center;margin-bottom:4rem" class="rv">
+      <div class="sec-label" style="justify-content:center"><i class="fas fa-envelope"></i> Get In Touch</div>
+      <h2 class="sec-h2">Let's <em>Work Together</em></h2>
+    </div>
+    <div class="contact-grid">
+      <div class="rv-l">
+        <h3 style="font-family:var(--font-cond);font-size:1.6rem;font-weight:900;text-transform:uppercase;margin-bottom:1rem">Let's Start a Conversation</h3>
+        <p>Whether you need a website, graphic design, or just want to discuss your project — I'm always available and happy to chat.</p>
+        <div class="c-items">
+          <div class="c-item"><div class="c-icon"><i class="fas fa-envelope"></i></div><div><div class="c-lbl">Email</div><div class="c-val">subhan@subbyte.dev</div></div></div>
+          <div class="c-item"><div class="c-icon"><i class="fab fa-whatsapp"></i></div><div><div class="c-lbl">WhatsApp</div><div class="c-val">+92 300 XXX XXXX</div></div></div>
+          <div class="c-item"><div class="c-icon"><i class="fas fa-map-marker-alt"></i></div><div><div class="c-lbl">Location</div><div class="c-val">Pakistan 🇵🇰</div></div></div>
+          <div class="c-item"><div class="c-icon"><i class="fas fa-clock"></i></div><div><div class="c-lbl">Response Time</div><div class="c-val">Within 24 Hours</div></div></div>
+        </div>
+        <div class="c-socials">
+          <a href="https://github.com/" target="_blank" class="c-social-btn"><i class="fab fa-github"></i></a>
+          <a href="https://linkedin.com/" target="_blank" class="c-social-btn"><i class="fab fa-linkedin-in"></i></a>
+          <a href="https://instagram.com/" target="_blank" class="c-social-btn"><i class="fab fa-instagram"></i></a>
+          <a href="https://wa.me/923XXXXXXXXX" target="_blank" class="c-social-btn" style="background:#25D366;color:#fff"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+      <div class="rv-r d2">
+        <div class="contact-form-box">
+          <div class="form-row">
+            <div class="fg"><label>Your Name *</label><input type="text" id="cName" placeholder="Muhammad Ali"/></div>
+            <div class="fg"><label>Email Address *</label><input type="email" id="cEmail" placeholder="you@example.com"/></div>
+          </div>
+          <div class="fg"><label>Service *</label>
+            <select id="cSubject">
+              <option value="">Select a service...</option>
+              <option>Web Development</option>
+              <option>Graphic Design</option>
+              <option>Resume / CV Design</option>
+              <option>Firebase App</option>
+              <option>SEO / Deployment</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="fg"><label>Your Message *</label><textarea id="cMsg" placeholder="Tell me about your project, timeline, and budget..."></textarea></div>
+          <button class="btn-full" id="sendBtn"><i class="fas fa-paper-plane"></i> Send Message</button>
+          <p class="form-note"><i class="fas fa-lock"></i> Your information is 100% private and never shared.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="fl-logo">Sub<span>byte</span>.</div>
+        <p>Muhammad Subhan — Frontend Developer, Web Designer & Graphic Designer. Transforming ideas into powerful digital experiences, one project at a time.</p>
+        <div class="fl-socials">
+          <a href="https://github.com/" target="_blank" class="fl-social"><i class="fab fa-github"></i></a>
+          <a href="https://linkedin.com/" target="_blank" class="fl-social"><i class="fab fa-linkedin-in"></i></a>
+          <a href="https://instagram.com/" target="_blank" class="fl-social"><i class="fab fa-instagram"></i></a>
+          <a href="https://wa.me/923XXXXXXXXX" target="_blank" class="fl-social"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#hero">Home</a></li>
+          <li><a href="#about">About Me</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#portfolio">Portfolio</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#services">Web Development</a></li>
+          <li><a href="#services">Graphic Design</a></li>
+          <li><a href="#services">UI/UX Design</a></li>
+          <li><a href="#services">Resume Design</a></li>
+          <li><a href="#services">SEO & Deployment</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:subhan@subbyte.dev">subhan@subbyte.dev</a></li>
+          <li><a href="https://wa.me/923XXXXXXXXX">WhatsApp</a></li>
+          <li><a href="#">Pakistan 🇵🇰</a></li>
+          <li><a href="https://github.com/">GitHub</a></li>
+          <li><a href="https://linkedin.com/">LinkedIn</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>© 2025 <span>Subbyte</span> — Muhammad Subhan. All rights reserved.</div>
+      <div>Made with <span>♥</span> in Pakistan</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+// LOADER
+window.addEventListener('load',()=>{setTimeout(()=>document.getElementById('loader').classList.add('out'),1800)});
+
+// SCROLL PROGRESS
+window.addEventListener('scroll',()=>{
+  const d=document.documentElement;
+  document.getElementById('sp').style.width=(d.scrollTop/(d.scrollHeight-d.clientHeight)*100)+'%';
+});
+
+// NAV
+const nav=document.getElementById('navbar');
+const nls=document.querySelectorAll('.nav-links a');
+const secs=document.querySelectorAll('section[id]');
+window.addEventListener('scroll',()=>{
+  nav.classList.toggle('scrolled',window.scrollY>80);
+  secs.forEach(s=>{
+    if(window.scrollY>=s.offsetTop-150&&window.scrollY<s.offsetTop-150+s.offsetHeight){
+      nls.forEach(l=>l.classList.remove('active'));
+      const a=document.querySelector(`.nav-links a[href="#${s.id}"]`);
+      if(a)a.classList.add('active');
+    }
+  });
+});
+
+// HAMBURGER
+const ham=document.getElementById('ham');
+const nl=document.getElementById('navLinks');
+ham.addEventListener('click',()=>{ham.classList.toggle('open');nl.classList.toggle('open')});
+nl.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{ham.classList.remove('open');nl.classList.remove('open')}));
+
+// TYPING
+const roles=['Frontend Developer','Web Designer','Graphic Designer','Web Creator','Freelancer'];
+let ri=0,ci=0,typ=true;
+const tel=document.getElementById('typedText');
+function loop(){
+  if(typ){
+    if(ci<roles[ri].length){tel.textContent+=roles[ri][ci++];setTimeout(loop,80)}
+    else{typ=false;setTimeout(loop,2000)}
+  }else{
+    if(ci>0){tel.textContent=roles[ri].substring(0,--ci);setTimeout(loop,45)}
+    else{typ=true;ri=(ri+1)%roles.length;setTimeout(loop,400)}
+  }
+}
+setTimeout(loop,2000);
+
+// REVEAL
+const rvEls=document.querySelectorAll('.rv,.rv-l,.rv-r');
+new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('vis')})},{threshold:0.1}).observe&&rvEls.forEach(el=>new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('vis')})},{threshold:0.1}).observe(el));
+
+// SKILLS
+const sk=document.getElementById('skills');
+if(sk){new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.querySelectorAll('.skill-fill').forEach(b=>b.style.width=b.dataset.w+'%')})},{threshold:0.3}).observe(sk)}
+
+// PORTFOLIO FILTER
+document.querySelectorAll('.flt-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('.flt-btn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    const f=btn.dataset.filter;
+    document.querySelectorAll('.proj-card').forEach(c=>{c.style.display=(f==='all'||f===c.dataset.category)?'block':'none'});
+  });
+});
+
+// CONTACT
+document.getElementById('sendBtn').addEventListener('click',()=>{
+  const n=document.getElementById('cName').value.trim();
+  const e=document.getElementById('cEmail').value.trim();
+  const s=document.getElementById('cSubject').value;
+  const m=document.getElementById('cMsg').value.trim();
+  if(!n||!e||!s||!m){toast('⚠️ Please fill in all fields.');return}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)){toast('⚠️ Please enter a valid email.');return}
+  const wa=`https://wa.me/923XXXXXXXXX?text=Hi Subhan! I'm ${encodeURIComponent(n)}. Service: ${encodeURIComponent(s)}. ${encodeURIComponent(m)}`;
+  window.open(wa,'_blank');
+  toast('✅ Opening WhatsApp...');
+  document.getElementById('cName').value='';document.getElementById('cEmail').value='';document.getElementById('cSubject').value='';document.getElementById('cMsg').value='';
+});
+
+document.getElementById('cvBtn').addEventListener('click',e=>{e.preventDefault();toast('📄 CV coming soon!')});
+
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3000)}
+</script>
+</body>
+</html>
