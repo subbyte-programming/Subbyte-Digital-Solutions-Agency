@@ -748,13 +748,13 @@ footer{background:var(--black);color:rgba(255,255,255,0.5)}
     <div class="modal-sub">Complete your order payment</div>
     <div class="payment-box">
       <div style="font-family:var(--fc);font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);margin-bottom:0.3rem">Send Payment To</div>
-      <div class="ep-num">0319-0316199</div>
+      <div class="ep-num">0319-0306199</div>
       <div class="ep-name">Muhammad Subhan — Easypaisa</div>
       <div class="payment-amount" id="payAmount">PKR 0</div>
     </div>
     <ol class="payment-steps">
       <li><i class="fas fa-check-circle"></i> Open your Easypaisa app or visit any Easypaisa retailer</li>
-      <li><i class="fas fa-check-circle"></i> Send the exact amount shown above to <strong>0319-0316199</strong></li>
+      <li><i class="fas fa-check-circle"></i> Send the exact amount shown above to <strong>0319-0306199</strong></li>
       <li><i class="fas fa-check-circle"></i> Take a screenshot of the transaction confirmation</li>
       <li><i class="fas fa-check-circle"></i> Click "I Have Paid" below — your order will be confirmed</li>
     </ol>
@@ -1153,7 +1153,7 @@ footer{background:var(--black);color:rgba(255,255,255,0.5)}
           <p style="color:var(--muted);font-size:0.88rem;line-height:1.8">Whether you need a website, graphic design, or want to discuss your project — I'm always available.</p>
           <div class="c-items">
             <div class="c-item"><div class="c-icon"><i class="fas fa-envelope"></i></div><div><div class="c-lbl">Email</div><div class="c-val">subhan@subbyte.dev</div></div></div>
-            <div class="c-item"><div class="c-icon"><i class="fab fa-whatsapp"></i></div><div><div class="c-lbl">WhatsApp</div><div class="c-val">+92 319 0316199</div></div></div>
+            <div class="c-item"><div class="c-icon"><i class="fab fa-whatsapp"></i></div><div><div class="c-lbl">WhatsApp</div><div class="c-val">+92 319 0306199</div></div></div>
             <div class="c-item"><div class="c-icon"><i class="fas fa-map-marker-alt"></i></div><div><div class="c-lbl">Location</div><div class="c-val">Pakistan 🇵🇰</div></div></div>
             <div class="c-item"><div class="c-icon"><i class="fas fa-clock"></i></div><div><div class="c-lbl">Response Time</div><div class="c-val">Within 24 Hours</div></div></div>
           </div>
@@ -1374,7 +1374,7 @@ footer{background:var(--black);color:rgba(255,255,255,0.5)}
           <span class="amount" id="cartTotalAmt">PKR 0</span>
         </div>
         <button class="checkout-btn" onclick="openCheckout()"><i class="fas fa-lock"></i> Proceed to Checkout</button>
-        <p style="font-size:0.7rem;color:rgba(255,255,255,0.3);text-align:center;margin-top:0.8rem">Payment via Easypaisa (0319-0316199)</p>
+        <p style="font-size:0.7rem;color:rgba(255,255,255,0.3);text-align:center;margin-top:0.8rem">Payment via Easypaisa (0319-0306199)</p>
       </div>
     </div>
   </div>
@@ -1493,7 +1493,7 @@ const googleProvider = new GoogleAuthProvider();
 googleProvider.setCustomParameters({ prompt: 'select_account' });
 
 const ADMIN_EMAIL = 'subhan@subbyte.dev';
-const EASYPAISA_NUM = '0319-0316199';
+const EASYPAISA_NUM = '0319-0306199';
 const MAX_ATTEMPTS = 5;
 const BLOCK_DURATION = 15 * 60 * 1000; // 15 min
 
@@ -2680,7 +2680,7 @@ window.renderCartPage = function() {
     cpc.innerHTML = `<div class="empty-state" style="grid-column:1/-1"><i class="fas fa-shopping-bag" style="font-size:3rem;opacity:0.2;margin-bottom:1rem;display:block"></i><h3 style="font-family:var(--fc);font-size:1.2rem;text-transform:uppercase;margin-bottom:0.5rem">Cart is Empty</h3><p style="color:var(--muted);font-size:0.85rem;margin-bottom:1.5rem">Add some services to get started</p><button class="btn-red" onclick="goHome();setTimeout(()=>scrollToSection('pricing-sec'),200)"><i class="fas fa-tag"></i> Browse Services</button></div>`;
     return;
   }
-  cpc.innerHTML = `<div id="cartItemsWrap"><div class="cart-items-box">${cart.map(i => `<div class="cart-item"><div class="cart-item-icon"><i class="${i.icon||'fas fa-tag'}"></i></div><div class="cart-item-info"><div class="cart-item-name">${i.name}</div><div class="cart-item-price">PKR ${(i.price*(i.qty||1)).toLocaleString()}</div></div><button class="cart-item-remove" onclick="if(window._removeFromCartModule)window._removeFromCartModule(${i.id});else{var c=JSON.parse(localStorage.getItem('sb_cart')||'[]');localStorage.setItem('sb_cart',JSON.stringify(c.filter(x=>x.id!=${i.id})));renderCartPage();}"><i class="fas fa-times"></i></button></div>`).join('')}</div></div><div class="cart-summary"><div class="cart-sum-title">Order Summary</div><div>${cart.map(i=>`<div class="cart-sum-line"><span>${i.name}</span><span>PKR ${(i.price*(i.qty||1)).toLocaleString()}</span></div>`).join('')}</div><div class="cart-sum-total"><span class="label">Total</span><span class="amount">PKR ${calcT().toLocaleString()}</span></div><button class="checkout-btn" onclick="openCheckout()"><i class="fas fa-lock"></i> Proceed to Checkout</button><p style="font-size:0.7rem;color:rgba(255,255,255,0.3);text-align:center;margin-top:0.8rem">Payment via Easypaisa (0319-0316199)</p></div>`;
+  cpc.innerHTML = `<div id="cartItemsWrap"><div class="cart-items-box">${cart.map(i => `<div class="cart-item"><div class="cart-item-icon"><i class="${i.icon||'fas fa-tag'}"></i></div><div class="cart-item-info"><div class="cart-item-name">${i.name}</div><div class="cart-item-price">PKR ${(i.price*(i.qty||1)).toLocaleString()}</div></div><button class="cart-item-remove" onclick="if(window._removeFromCartModule)window._removeFromCartModule(${i.id});else{var c=JSON.parse(localStorage.getItem('sb_cart')||'[]');localStorage.setItem('sb_cart',JSON.stringify(c.filter(x=>x.id!=${i.id})));renderCartPage();}"><i class="fas fa-times"></i></button></div>`).join('')}</div></div><div class="cart-summary"><div class="cart-sum-title">Order Summary</div><div>${cart.map(i=>`<div class="cart-sum-line"><span>${i.name}</span><span>PKR ${(i.price*(i.qty||1)).toLocaleString()}</span></div>`).join('')}</div><div class="cart-sum-total"><span class="label">Total</span><span class="amount">PKR ${calcT().toLocaleString()}</span></div><button class="checkout-btn" onclick="openCheckout()"><i class="fas fa-lock"></i> Proceed to Checkout</button><p style="font-size:0.7rem;color:rgba(255,255,255,0.3);text-align:center;margin-top:0.8rem">Payment via Easypaisa (0319-0306199)</p></div>`;
 };
 </script>
 </body>
